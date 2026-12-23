@@ -9,6 +9,8 @@
  * - Parse very simple front matter (--- ... ---) for keys: description, keywords, canonical
  * - Fallback: derive description from the first paragraph in HTML; use default keywords
  * - Inject or replace <meta name="description">, <meta name="keywords"> and <link rel="canonical">
+ * - Set <html lang>: zh-CN for the default (root) locale, en for /en/ prefixed routes
+ * - Set og:url to the page's own canonical URL (Docusaurus v1 hardcodes the site root)
  */
 
 const fs = require('fs');
@@ -22,6 +24,12 @@ const DOCS_SRC_ROOT = path.join(__dirname, '../..', 'docs');
 const BLOG_SRC_ROOT = path.join(__dirname, '../blog');
 
 const DEFAULT_KEYWORDS = 'Flowable,BPMN,CMMN,DMN,流程引擎,工作流引擎,工作流,BPM';
+
+// i18n: root routes are the default (Chinese) locale, /en/ prefixed routes are English.
+const I18N = siteConfig.i18n || {};
+const DEFAULT_LANG = I18N.defaultLocale || 'zh-CN';
+const EN_PREFIX = '/en';
+const EN_LANG = 'en';
 
 // Route-level meta overrides (for pages without source markdown, e.g. blog index)
 const ROUTE_META_OVERRIDES = {
@@ -207,17 +215,34 @@ function injectIntoHead(html, injection) {
   return html.slice(0, closeHeadIdx) + injection + html.slice(closeHeadIdx);
 }
 
-function upsertMeta(html, { canonical, description, keywords }) {
+function langForRoute(routePath) {
+  if (routePath === EN_PREFIX || routePath.startsWith(`${EN_PREFIX}/`)) return EN_LANG;
+  return DEFAULT_LANG;
+}
+
+// Replace (or add) the lang attribute on the root <html> tag, keeping other attributes.
+function setHtmlLang(html, lang) {
+  return html.replace(/<html\b([^>]*)>/i, (match, attrs) => {
+    const cleaned = attrs.replace(/\s+lang\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+    return `<html${cleaned} lang="${lang}">`;
+  });
+}
+
+function upsertMeta(html, { canonical, description, keywords, lang }) {
   let output = html;
 
   // Remove existing tags if present
   output = removeExistingTag(output, /\n?\s*<meta\s+name=["']description["'][^>]*>\s*/i);
   output = removeExistingTag(output, /\n?\s*<meta\s+name=["']keywords["'][^>]*>\s*/i);
   output = removeExistingTag(output, /\n?\s*<link\s+rel=["']canonical["'][^>]*>\s*/i);
+  // Docusaurus v1 hardcodes og:url to the site root; drop it so this page's own
+  // canonical URL can be injected below.
+  output = removeExistingTag(output, /\n?\s*<meta\b[^>]*\bog:url\b[^>]*>\s*/i);
 
   const parts = [];
   if (canonical) {
     parts.push(`\n  <link rel="canonical" href="${escapeHtmlAttr(canonical)}">`);
+    parts.push(`\n  <meta property="og:url" content="${escapeHtmlAttr(canonical)}">`);
   }
   if (description) {
     parts.push(`\n  <meta name="description" content="${escapeHtmlAttr(description)}">`);
@@ -225,6 +250,8 @@ function upsertMeta(html, { canonical, description, keywords }) {
   if (keywords) {
     parts.push(`\n  <meta name="keywords" content="${escapeHtmlAttr(keywords)}">`);
   }
+
+  if (lang) output = setHtmlLang(output, lang);
 
   if (parts.length === 0) return output;
   const injection = parts.join('') + '\n';
@@ -261,7 +288,7 @@ function deriveMetaForFile(htmlFile, routePath) {
     keywords = DEFAULT_KEYWORDS;
   }
 
-  return { canonical, description, keywords };
+  return { canonical, description, keywords, lang: langForRoute(routePath) };
 }
 
 function main() {
@@ -288,7 +315,7 @@ function main() {
     }
   }
 
-  log(`✅ Injected meta into ${updated} HTML files under ${BUILD_ROOT}`);
+  log(`✅ Injected meta (canonical/og:url/description/keywords) and html lang into ${updated} HTML files under ${BUILD_ROOT}`);
 }
 
 main();

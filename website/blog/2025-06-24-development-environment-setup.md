@@ -3,7 +3,7 @@ title: Flowable 开发环境搭建指南
 description: 本文详细指导如何搭建Flowable开发环境，包括Java JDK配置、Maven依赖管理和仓库认证设置，帮助开发者快速开始Flowable自定义开发。
 keywords: Flowable,开发环境搭建,Java开发,Maven配置,Flowable制品仓库,IDE设置,博客指南
 authors: Flowable中文文档
-authorURL: http://flowable.me
+authorURL: https://flowable.me
 ---
 
 在开始自定义和扩展 Flowable 之前，我们需要搭建一个完整的开发环境。本文将详细介绍如何配置 Java 开发环境和 Maven 依赖管理，让你能够顺利开始 Flowable 的开发工作。

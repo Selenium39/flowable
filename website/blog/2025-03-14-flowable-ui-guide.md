@@ -3,7 +3,7 @@ title: Flowable-UI 入门指南：从零开始的 BPM 之旅
 description: Flowable-UI入门指南详细介绍了这款开源BPM工具的核心模块和使用方法，包括流程建模器、任务管理、管理控制台和身份管理，帮助用户快速掌握无代码业务流程设计与部署技巧。
 keywords: Flowable,BPMN,流程建模,开源工作流,任务管理,流程自动化,业务流程管理,Docker部署
 authors: Flowable中文文档
-authorURL: http://flowable.me
+authorURL: https://flowable.me
 ---
 
 

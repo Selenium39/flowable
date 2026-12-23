@@ -1,0 +1,5 @@
+# https://flowable.me
+User-agent: *
+Allow: /
+
+Sitemap: https://flowable.me/sitemap.xml

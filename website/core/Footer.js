@@ -37,7 +37,7 @@ class Footer extends React.Component {
             <a href={this.docUrl("oss-introduction", this.props.language)}>
               指南
             </a>
-            <a href={this.docUrl("javadocs/index.html", this.props.language)}>
+            <a href={this.pageUrl("all-javadocs")}>
               Java文档
             </a>
           </div>

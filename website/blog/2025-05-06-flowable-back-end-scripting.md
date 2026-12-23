@@ -3,7 +3,7 @@ title: Flowable 后端脚本
 description: 本文详细介绍Flowable后端脚本API的使用方法，包括输入输出处理、BPMN错误抛出和JSON工具操作，帮助开发者高效实现业务流程自动化。
 keywords: Flowable,脚本API,后端开发,BPMN错误处理,JSON工具,流程自动化,JavaScript,Groovy
 authors: Flowable中文文档
-authorURL: http://flowable.me
+authorURL: https://flowable.me
 ---
 
 ![Flowable 脚本 API 架构](/img/blog/flowable-scripting-architecture.svg)

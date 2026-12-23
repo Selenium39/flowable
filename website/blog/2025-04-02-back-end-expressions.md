@@ -3,7 +3,7 @@ title: Flowable 后端表达式
 description: 本文详细介绍了Flowable后端表达式的概念、类型及使用方法，包括值表达式和方法表达式，帮助用户在流程、案例或决策表执行中动态获取或设置变量，实现自定义逻辑。
 keywords: Flowable,后端表达式,流程变量,动态任务,统一表达式语言,UEL,Spring bean,自定义逻辑
 authors: Flowable中文文档
-authorURL: http://flowable.me
+authorURL: https://flowable.me
 ---
 
 ![后端表达式](/img/blog/back-end-expressions.svg)

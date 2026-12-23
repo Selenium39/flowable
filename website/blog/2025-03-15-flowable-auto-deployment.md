@@ -3,7 +3,7 @@ title: Flowable 自动部署模型
 description: 本文详细介绍Flowable自动部署模型功能，包括应用、流程、案例、决策和表单模型的自动部署方法，以及Flowable Work默认模型，帮助开发者简化部署流程，提高开发效率。
 keywords: Flowable,自动部署,模型部署,流程引擎,Flowable Work,开发效率,部署配置
 authors: Flowable中文文档
-authorURL: http://flowable.me
+authorURL: https://flowable.me
 ---
 
 Flowable 提供了从类路径上可用的模型和配置文件进行自动部署的选项。这种功能极大地简化了开发和部署流程，使开发者能够专注于业务逻辑而非部署细节。

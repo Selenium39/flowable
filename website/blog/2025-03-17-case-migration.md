@@ -3,7 +3,7 @@ title: Flowable 案例迁移
 description: 本文详细介绍Flowable案例迁移功能，包括API使用方法和迁移文档配置，帮助用户实现案例定义版本间的平滑迁移，提升业务流程管理效率。
 keywords: Flowable,案例迁移,业务流程管理,迁移API,迁移文档,CMMN迁移,CMMN案例,Flowable博客
 authors: Flowable中文文档
-authorURL: http://flowable.me
+authorURL: https://flowable.me
 ---
 
 在业务流程管理系统中，案例定义（Case Definition）的版本更新是一个常见的需求。Flowable提供了强大的案例迁移(Case Migration)功能，允许您将案例实例从一个定义版本迁移到另一个版本。本文将详细介绍这个功能的使用方法。

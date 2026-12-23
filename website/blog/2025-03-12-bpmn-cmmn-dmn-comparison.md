@@ -3,7 +3,7 @@ title: BPMN、CMMN和DMN：工作流引擎三剑客的深度对比
 description: 本文深度对比Flowable工作流引擎支持的BPMN、CMMN和DMN三大标准，解析它们的特点、核心元素及适用场景，帮助企业选择最适合的流程建模方案。
 keywords: Flowable,BPMN,CMMN,DMN,工作流引擎,流程建模,业务流程管理,开源技术
 authors: Flowable中文文档
-authorURL: http://flowable.me
+authorURL: https://flowable.me
 ---
 
 在现代企业数字化转型的浪潮中，工作流引擎扮演着越来越重要的角色。Flowable作为领先的开源工作流引擎，支持三种核心建模标准：BPMN（业务流程模型和标记法）、CMMN（案例管理模型和标记法）以及DMN（决策模型和标记法）。今天，让我们深入了解这三种标准的异同，以及它们各自最适合的应用场景。

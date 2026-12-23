@@ -3,7 +3,7 @@ title: ​​AI赋能Flowable：破解传统BPM的响应延迟与决策盲区​
 description: Flowable AI Studio通过AI辅助建模、智能内容管理和分析性决策等功能，解决传统BPM响应延迟与决策盲区，提升企业工作流自动化和智能化水平。
 keywords: Flowable,AI赋能,BPM,工作流自动化,智能决策,业务流程管理,Flowable AI Studio
 authors: Flowable中文文档
-authorURL: http://flowable.me
+authorURL: https://flowable.me
 ---
 
 ![Flowable AI Cover](/img/blog/flowable-ai-cover.svg)

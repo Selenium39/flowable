@@ -3,7 +3,7 @@ title: Spring Boot集成Flowable工作流开发教程
 description: 本教程详解如何使用Spring Boot集成Flowable工作流引擎，结合BPMN和CMMN实现服务台系统，包含项目搭建、API使用和实战案例，适合需要处理结构化和非结构化业务流程的开发者。
 keywords: Flowable,Spring Boot,BPMN,CMMN,工作流引擎,案例管理,服务台系统,业务流程管理
 authors: Flowable中文文档
-authorURL: http://flowable.me
+authorURL: https://flowable.me
 ---
 
 Flowable 作为一个强大的开源工作流引擎，不仅支持传统的 BPMN 工作流，还提供了 CMMN 案例管理的能力，能够同时应对结构化和非结构化的业务场景。
@@ -579,8 +579,8 @@ Map<String, Object> caseVariables = cmmnRuntimeService.getVariables(caseInstance
 
 ## 12. 参考文档
 
-- [Flowable BPMN 文档](https://flowable.me/open-source/docs/bpmn/ch02-GettingStarted)
-- [Flowable CMMN 文档](https://flowable.me/open-source/docs/cmmn/ch02-Configuration)
+- [Flowable BPMN 文档](/bpmn/ch02-GettingStarted)
+- [Flowable CMMN 文档](/cmmn/ch02-Configuration)
 - [BPMN 2.0 规范](https://www.omg.org/spec/BPMN/2.0)
 - [CMMN 1.1 规范](https://www.omg.org/spec/CMMN/1.1)
 - [Spring Boot 官方文档](https://docs.spring.io/spring-boot/docs/current/reference/html/) 

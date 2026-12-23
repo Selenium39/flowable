@@ -80,7 +80,7 @@ class Index extends React.Component {
        <h2>入门指南</h2>
        <MarkdownBlock>如果你是Flowable新手,这里是最好的起点。它会向你展示如何在几分钟内开始使用,无论是使用UI应用还是介绍引擎API的基础知识。</MarkdownBlock>
        <PromoSection>
-         <Button href={docUrl('bpmn/ch14-Applications')}>应用入门</Button>
+         <Button href={docUrl('bpmn/ch13-Applications')}>应用入门</Button>
          <Button href={docUrl('bpmn/ch02-GettingStarted')}>代码入门</Button>
        </PromoSection>
      </Container>
@@ -110,7 +110,7 @@ class Index extends React.Component {
        <h2>REST APIs</h2>
        <MarkdownBlock>Flowable提供了丰富的REST API,几乎完全覆盖了Flowable Java API的功能。这些是最简单和最灵活的API。此外,我们在Flowable v6中添加了Swagger支持。启动Flowable REST应用后访问http://localhost:8080/flowable-rest/docs即可试用</MarkdownBlock>
        <PromoSection>
-         <Button href={docUrl('bpmn/ch15-REST')}>BPMN</Button>
+         <Button href={docUrl('bpmn/ch14-REST')}>BPMN</Button>
          <Button href={docUrl('cmmn/ch08-REST')}>CMMN</Button>
          <Button href={docUrl('dmn/ch07-REST')}>DMN</Button>
          <Button href={docUrl('eventregistry/ch07-REST')}>事件注册</Button>

@@ -3,7 +3,7 @@ title: Flowable中的四种核心流程控制模式：会签、或签、分支�
 description: 本文详细介绍Flowable中的四种核心流程控制模式：会签、或签、分支与并行，包含基础概念、实现方法和代码示例，帮助开发者掌握复杂业务流程的实现技巧。
 keywords: Flowable,流程控制模式,会签流程,或签流程,分支流程,并行流程,BPMN,业务流程管理
 authors: Flowable中文文档
-authorURL: http://flowable.me
+authorURL: https://flowable.me
 ---
 
 在业务流程管理(BPM)领域，合理选择和应用流程模式对于满足复杂业务需求至关重要。Flowable作为一个灵活的BPM引擎，支持多种流程控制模式的实现。本文将重点介绍四种常用的流程模式：会签流程、或签流程、分支流程和并行流程，并结合Flowable展示其具体实现方法。

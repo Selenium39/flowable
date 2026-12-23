@@ -3,7 +3,7 @@ title: Flowable 数据库表结构详解
 description: 本文详细解析Flowable工作流引擎的数据库表结构，包括通用命名规则和核心功能模块表设计，帮助开发者深入理解Flowable内部工作机制，优化工作流应用开发。
 keywords: Flowable,数据库表结构,工作流引擎,ACT_RE表,ACT_RU表,流程定义,运行时数据
 authors: Flowable中文文档
-authorURL: http://flowable.me
+authorURL: https://flowable.me
 ---
 
 在Flowable工作流引擎中，数据库表结构是整个系统的基础。本文将详细介绍Flowable中最重要的几类表结构，帮助大家更好地理解Flowable的内部工作机制。

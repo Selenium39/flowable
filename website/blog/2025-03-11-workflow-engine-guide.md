@@ -3,7 +3,7 @@ title: 工作流引擎介绍与选型指南
 description: 本文全面解析工作流引擎的核心功能与发展历程，提供Activiti、Camunda、Flowable等主流引擎的对比选型指南，助力企业数字化转型中的业务流程自动化决策。
 keywords: 工作流引擎,Flowable,业务流程自动化,BPMN,选型指南,Activiti,Camunda,开源引擎
 author: Flowable中文文档
-authorURL: http://flowable.me
+authorURL: https://flowable.me
 ---
 
 在企业数字化转型的浪潮中，工作流引擎扮演着越来越重要的角色。本文将为您深入解析工作流引擎的概念、发展历程，并提供详细的选型建议。
