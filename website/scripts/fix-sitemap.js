@@ -5,11 +5,15 @@
  *
  * 1. Drop duplicate `/index` entries (the root URL stays).
  * 2. Add built pages that Docusaurus v1 leaves out of the sitemap (homepage,
- *    /all-javadocs, /en/*), so every built page is listed exactly once.
- * 3. Rewrite hreflang alternates: emit reciprocal zh-CN <-> en pairs only when
+ *    /all-javadocs, ...), so every built page is listed exactly once.
+ * 3. Skip routes that must never be listed: the dropped /en routes (see
+ *    scripts/drop-en-routes.js and static/_redirects), the baidu verification
+ *    file and blog pagination pages.
+ * 4. Rewrite hreflang alternates: emit reciprocal zh-CN <-> en pairs only when
  *    both sides really exist in the build. Pages without a counterpart declare
  *    no alternate at all, so a Chinese page never declares a self-referencing
- *    `en` alternate.
+ *    `en` alternate. With /en dropped no pair qualifies, so the sitemap ships
+ *    without hreflang.
  *
  * Everything is derived from the actual build output, so the result stays
  * correct no matter which routes Docusaurus decides to emit.
@@ -32,6 +36,25 @@ const XHTML_NS = 'http://www.w3.org/1999/xhtml';
 
 const SKIP_DIRS = new Set(['static', 'assets', 'javadocs-5', 'node_modules']);
 const SKIP_FILES = new Set(['404.html']);
+
+// Routes that must never appear in the sitemap, whether Docusaurus listed them
+// itself or the built-output scan found them:
+// - /en, /en/*: dropped from the build by scripts/drop-en-routes.js and 301'd
+//   to their root equivalents, so they have no indexable page and no
+//   hreflang counterpart.
+// - /baidu_verify*: search-console verification file, not content.
+// - /blog/page*: blog pagination pages, not canonical content.
+const SKIP_ROUTE_PATTERNS = [
+  /^\/en(\/|$)/,
+  /^\/baidu_verify/,
+  /^\/blog\/page\d+$/,
+];
+
+function isSkippedRoute(route) {
+  return SKIP_ROUTE_PATTERNS.some(function (pattern) {
+    return pattern.test(route);
+  });
+}
 
 function log(msg) {
   process.stdout.write(msg + '\n');
@@ -178,6 +201,7 @@ function fixSitemap() {
   let droppedIndex = 0;
   let droppedDuplicate = 0;
   let entriesWithAlternates = 0;
+  const skippedRoutes = new Set();
 
   blocks.forEach(function (item, index) {
     if (!item.route) {
@@ -186,6 +210,10 @@ function fixSitemap() {
     }
     if (item.route === '/index') {
       droppedIndex += 1;
+      return;
+    }
+    if (isSkippedRoute(item.route)) {
+      skippedRoutes.add(item.route);
       return;
     }
     if (locByRoute.has(item.route)) {
@@ -204,6 +232,10 @@ function fixSitemap() {
   const addedRoutes = [];
   Array.from(builtRoutes.keys()).sort().forEach(function (route) {
     if (locByRoute.has(route)) return;
+    if (isSkippedRoute(route)) {
+      skippedRoutes.add(route);
+      return;
+    }
     locByRoute.set(route, locFromRoute(route));
     addedRoutes.push(route);
   });
@@ -262,11 +294,12 @@ function fixSitemap() {
   log('✅ Sitemap fixed successfully!');
   log('📄 URLs in sitemap: ' + locByRoute.size);
   log('🗑️  Removed /index entries: ' + droppedIndex + ', duplicate routes: ' + droppedDuplicate);
+  log('🚫 Skipped non-indexable routes: ' + (skippedRoutes.size ? Array.from(skippedRoutes).sort().join(', ') : 'none'));
   log('➕ Added built pages missing from sitemap: ' + (addedRoutes.length ? addedRoutes.join(', ') : 'none'));
   log('🧹 Entries whose old alternates were rewritten: ' + entriesWithAlternates);
   log('🔗 Reciprocal hreflang pairs: ' + (pairedRoutes.length ? pairedRoutes.map(function (route) {
     return route + ' <-> ' + counterpartRoute(route);
-  }).join(', ') : 'none (no en counterpart exists in the build)'));
+  }).join(', ') : 'none (no en counterpart in the sitemap, so no hreflang is emitted)'));
 }
 
 fixSitemap();

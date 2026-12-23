@@ -3,8 +3,9 @@
   "scripts": {
     "examples": "docusaurus-examples",
     "start": "docusaurus-start",
-    "build": "docusaurus-build && node scripts/fix-sitemap.js && node scripts/inject-meta.js",
+    "build": "docusaurus-build && node scripts/drop-en-routes.js && node scripts/fix-sitemap.js && node scripts/inject-meta.js",
     "build:clean": "docusaurus-build",
+    "drop-en-routes": "node scripts/drop-en-routes.js",
     "fix-sitemap": "node scripts/fix-sitemap.js",
     "publish-gh-pages": "docusaurus-publish",
     "write-translations": "docusaurus-write-translations",

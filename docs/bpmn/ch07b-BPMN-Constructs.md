@@ -290,7 +290,7 @@ Message 事件是引用命名消息的事件。消息具有名称和负载。与
       identityService.setAuthenticatedUserId(null);
     }
 
-此代码已内置到 Flowable 应用程序中,因此可以与[表单](bpmn/ch08-Forms.md#forms)结合使用。
+此代码已内置到 Flowable 应用程序中,因此可以与表单结合使用。
 
 ### None Start Event
 
@@ -316,7 +316,7 @@ none start event 的 XML 表示是普通的开始事件声明,没有任何子元
 
 #### None Start Event 的自定义扩展
 
-**formKey**: 引用用户在启动新流程实例时必须填写的表单定义。更多信息可以在[表单章节](bpmn/ch08-Forms.md#forms)中找到。示例:
+**formKey**: 引用用户在启动新流程实例时必须填写的表单定义。更多信息可以在表单章节中找到。示例:
 
     <startEvent id="request" flowable:formKey="request" />
 
@@ -1723,7 +1723,7 @@ BPMN 标准和 Flowable 示例授权身份是**用户**和**组**。如前一节
 
 #### 安全性
 
-当使用 *javascript* 作为脚本语言时,也可以使用"*安全脚本*"功能。详见[安全脚本部分](bpmn/ch18-Advanced.md#secure-scripting)。
+当使用 *javascript* 作为脚本语言时,也可以使用"*安全脚本*"功能。详见[安全脚本部分](bpmn/ch17-Advanced.md#secure-scripting)。
 
 ### Java 服务任务
 

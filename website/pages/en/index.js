@@ -98,7 +98,6 @@ class Index extends React.Component {
          <Button href={docUrl('cmmn/ch02-Configuration')}>CMMN</Button>
          <Button href={docUrl('eventregistry/ch02-Configuration')}>事件注册</Button>
          <Button href={docUrl('dmn/ch02-Configuration')}>DMN</Button>
-         <Button href={docUrl('form/ch02-Configuration')}>表单</Button>
        </PromoSection>
      </Container>
    );
@@ -114,7 +113,6 @@ class Index extends React.Component {
          <Button href={docUrl('cmmn/ch08-REST')}>CMMN</Button>
          <Button href={docUrl('dmn/ch07-REST')}>DMN</Button>
          <Button href={docUrl('eventregistry/ch07-REST')}>事件注册</Button>
-         <Button href={docUrl('form/ch07-REST')}>表单</Button>
        </PromoSection>
      </Container>
    );
@@ -140,7 +138,7 @@ class Index extends React.Component {
        {[
          {
            content:
-             '迁移指南提供了如何将Flowable或Activiti v5升级到Flowable v6的信息。无需进行数据库更改,对大多数人来说只需要重命名包和类。<br/><br/>[查看迁移指南](migration)',
+             '迁移指南提供了如何将Flowable或Activiti v5升级到Flowable v6的信息。无需进行数据库更改,对大多数人来说只需要重命名包和类。',
            image: `${baseUrl}img/flowable-beta.png`,
            imageAlign: 'left',
            title: 'Flowable 5迁移',

@@ -69,7 +69,7 @@ keywords: Flowable,BPMN,历史数据,流程实例,历史查询,HistoryService,�
       .orderByVariableName().asc()
       .list()
 
-这个示例获取在任何任务中或在启动 id 为 "123" 的流程时提交的所有[表单属性](bpmn/ch08-Forms.md#form-properties)。此查询将只返回历史表单属性。
+这个示例获取在任何任务中或在启动 id 为 "123" 的流程时提交的所有表单属性。此查询将只返回历史表单属性。
 
     historyService.createHistoricDetailQuery()
       .formProperties()

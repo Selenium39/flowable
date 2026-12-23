@@ -1,0 +1,9 @@
+# /en 路由已下线：站内无英文内容，lang=en 属错标、hreflang 互指无意义。
+# website/pages/en/{index,all-javadocs}.js 仍是首页与 all-javadocs 的唯一源文件，
+# Docusaurus v1 会同时产出根路径与 /en/ 两份；构建后由 scripts/drop-en-routes.js
+# 删除产物中的 en 路由，这里用 301 把旧收录与外链承接到根路径对应页。
+# 尾斜杠形态一并覆盖，避免托管层规范化后落空。
+/en               /                301
+/en/              /                301
+/en/all-javadocs  /all-javadocs    301
+/en/all-javadocs/ /all-javadocs    301

@@ -68,7 +68,7 @@ process 元素有两个属性:
 
 ### 流程图
 
-上述业务流程可以使用 [Flowable Designer](bpmn/ch13-Designer.md#eclipse-designer) 以图形方式定义。但是,对于本教程,我们将自己编写 XML,因为在这个阶段这样做可以学到最多东西。我们的流程的图形化 BPMN 2.0 表示如下所示:
+上述业务流程可以使用 Flowable Designer 以图形方式定义。但是,对于本教程,我们将自己编写 XML,因为在这个阶段这样做可以学到最多东西。我们的流程的图形化 BPMN 2.0 表示如下所示:
 
 ![financial.report.example.diagram](assets/bpmn/financial.report.example.diagram.png)
 

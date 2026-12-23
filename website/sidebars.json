@@ -50,14 +50,6 @@
       "dmn/ch06-DMN-Introduction",
       "dmn/ch07-REST"
     ],
-    "表单用户指南": [
-      "form/ch02-Configuration",
-      "form/ch03-API",
-      "form/ch04-Spring",
-      "form/ch05-Deployment",
-      "form/ch06-Form-Introduction",
-      "form/ch07-REST"
-    ],
     "应用指南": [
       "bpmn/ch13-Applications",
       "bpmn/ch12-Design"
