@@ -81,8 +81,11 @@ function routeFromLoc(loc) {
   return normalizeRoute(raw);
 }
 
-function locFromRoute(route) {
-  return route === '/' ? SITE_URL : SITE_URL + route;
+function locFromRoute(route, directoryOnlyRoutes) {
+  if (route === '/') return SITE_URL;
+  // Directory-only index pages answer 200 only with a trailing slash.
+  if (directoryOnlyRoutes && directoryOnlyRoutes.has(route)) return SITE_URL + route + '/';
+  return SITE_URL + route;
 }
 
 function isEnRoute(route) {
@@ -119,6 +122,40 @@ function routeFromHtmlFile(htmlFile) {
     rel = rel.slice(0, -'.html'.length);
   }
   return normalizeRoute(rel);
+}
+
+// Directory-style index pages (an `index.html` with no sibling `<name>.html`)
+// are served by the host with a forced trailing slash: `/blog` 308-redirects to
+// `/blog/`, which is the only form that answers 200. Their sitemap <loc> must use
+// the trailing-slash form, otherwise the sitemap lists a 3XX redirect.
+// Pages that also emit a sibling `.html` answer both forms with 200, so they
+// stay slash-less.
+function collectDirectoryOnlyRoutes() {
+  const routes = new Set();
+  if (!fs.existsSync(BUILD_ROOT)) return routes;
+  const stack = [BUILD_ROOT];
+  while (stack.length) {
+    const dir = stack.pop();
+    let entries;
+    try {
+      entries = fs.readdirSync(dir, { withFileTypes: true });
+    } catch (error) {
+      continue;
+    }
+    for (const entry of entries) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        if (SKIP_DIRS.has(entry.name)) continue;
+        stack.push(full);
+      } else if (entry.isFile() && entry.name === 'index.html') {
+        if (dir === BUILD_ROOT) continue; // site root, loc stays bare
+        const route = normalizeRoute(routeFromHtmlFile(full));
+        const sibling = path.join(path.dirname(dir), path.basename(dir) + '.html');
+        if (!fs.existsSync(sibling)) routes.add(route);
+      }
+    }
+  }
+  return routes;
 }
 
 function collectBuiltRoutes() {
@@ -185,6 +222,7 @@ function fixSitemap() {
   }
 
   const original = fs.readFileSync(SITEMAP_PATH, 'utf8');
+  const directoryOnlyRoutes = collectDirectoryOnlyRoutes();
 
   // Pass 1: collect the existing <url> blocks in document order.
   const blocks = [];
@@ -202,6 +240,7 @@ function fixSitemap() {
   let droppedDuplicate = 0;
   let entriesWithAlternates = 0;
   const skippedRoutes = new Set();
+  const rewrittenRoutes = [];
 
   blocks.forEach(function (item, index) {
     if (!item.route) {
@@ -220,8 +259,15 @@ function fixSitemap() {
       droppedDuplicate += 1;
       return;
     }
-    locByRoute.set(item.route, item.loc);
-    keptByIndex.set(index, { route: item.route, loc: item.loc });
+    // Docusaurus emits the slash-less loc for directory-only index pages; the
+    // host 308-redirects that form, so rewrite it to the 200 URL. Every other
+    // entry keeps the loc Docusaurus emitted, byte for byte.
+    const canonicalLoc = directoryOnlyRoutes.has(item.route)
+      ? locFromRoute(item.route, directoryOnlyRoutes)
+      : item.loc;
+    if (canonicalLoc !== item.loc) rewrittenRoutes.push(item.loc + ' -> ' + canonicalLoc);
+    locByRoute.set(item.route, canonicalLoc);
+    keptByIndex.set(index, { route: item.route, loc: canonicalLoc });
     if (/<xhtml:link\b/i.test(item.block) || /rel\s*=\s*["']alternate["']/i.test(item.block)) {
       entriesWithAlternates += 1;
     }
@@ -236,7 +282,7 @@ function fixSitemap() {
       skippedRoutes.add(route);
       return;
     }
-    locByRoute.set(route, locFromRoute(route));
+    locByRoute.set(route, locFromRoute(route, directoryOnlyRoutes));
     addedRoutes.push(route);
   });
 
@@ -263,7 +309,16 @@ function fixSitemap() {
     if (!keptByIndex.has(current)) return '';
     const kept = keptByIndex.get(current);
     if (!kept) return block;
-    return injectAlternates(block, alternatesFor(kept.route));
+    // Only touch <loc> when the URL actually changed, so entries that were
+    // already correct keep their original bytes (no re-escaping).
+    const existingLoc = (block.match(/<loc>([\s\S]*?)<\/loc>/i) || [])[1];
+    const rewritten =
+      existingLoc === undefined || existingLoc.trim() === kept.loc
+        ? block
+        : block.replace(/<loc>[\s\S]*?<\/loc>/i, function () {
+            return '<loc>' + escapeXml(kept.loc) + '</loc>';
+          });
+    return injectAlternates(rewritten, alternatesFor(kept.route));
   });
 
   if (addedRoutes.length) {
@@ -296,6 +351,7 @@ function fixSitemap() {
   log('🗑️  Removed /index entries: ' + droppedIndex + ', duplicate routes: ' + droppedDuplicate);
   log('🚫 Skipped non-indexable routes: ' + (skippedRoutes.size ? Array.from(skippedRoutes).sort().join(', ') : 'none'));
   log('➕ Added built pages missing from sitemap: ' + (addedRoutes.length ? addedRoutes.join(', ') : 'none'));
+  log('📐 Rewrote redirecting <loc> to the 200 trailing-slash URL: ' + (rewrittenRoutes.length ? rewrittenRoutes.join(', ') : 'none'));
   log('🧹 Entries whose old alternates were rewritten: ' + entriesWithAlternates);
   log('🔗 Reciprocal hreflang pairs: ' + (pairedRoutes.length ? pairedRoutes.map(function (route) {
     return route + ' <-> ' + counterpartRoute(route);

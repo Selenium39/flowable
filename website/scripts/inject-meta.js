@@ -193,7 +193,22 @@ function joinUrl(base, postfix) {
   return b + postfix;
 }
 
-function buildCanonicalUrl(routePath) {
+// Directory-style index pages (an `index.html` with no sibling `<name>.html`)
+// are served by the host with a forced trailing slash: `/blog` 308-redirects to
+// `/blog/`, and `/blog/page2` to `/blog/page2/`. Only the trailing-slash form
+// answers 200, so their canonical and og:url must use it — otherwise the
+// canonical points at a redirect.
+// Pages that also emit a sibling `.html` file answer both forms with 200
+// (docs pages, blog posts), so they keep the slash-less canonical.
+function isDirectoryOnlyIndexPage(htmlFile) {
+  if (path.basename(htmlFile) !== 'index.html') return false;
+  const dir = path.dirname(htmlFile);
+  if (dir === BUILD_ROOT) return false; // site root, canonical stays bare
+  const sibling = path.join(path.dirname(dir), `${path.basename(dir)}.html`);
+  return !fileExists(sibling);
+}
+
+function buildCanonicalUrl(routePath, htmlFile) {
   // baseUrl might be '/', normalize to empty when joining
   const baseUrl = siteConfig.baseUrl || '/';
   const normalizedBase = baseUrl === '/' ? '' : baseUrl.replace(/\/$/, '');
@@ -201,7 +216,8 @@ function buildCanonicalUrl(routePath) {
   if (routePath === '/') {
     return joinUrl(siteConfig.url, normalizedBase);
   }
-  const fullPath = normalizedBase + routePath;
+  const trailingSlash = isDirectoryOnlyIndexPage(htmlFile) ? '/' : '';
+  const fullPath = normalizedBase + routePath + trailingSlash;
   return joinUrl(siteConfig.url, fullPath);
 }
 
@@ -259,7 +275,7 @@ function upsertMeta(html, { canonical, description, keywords, lang }) {
 }
 
 function deriveMetaForFile(htmlFile, routePath) {
-  let canonical = buildCanonicalUrl(routePath);
+  let canonical = buildCanonicalUrl(routePath, htmlFile);
   let description = '';
   let keywords = '';
 
@@ -300,6 +316,7 @@ function main() {
 
   const files = walkHtmlFiles(BUILD_ROOT);
   let updated = 0;
+  const trailingSlashRoutes = [];
   for (const file of files) {
     try {
       const routePath = toRoutePathFromHtml(file);
@@ -310,12 +327,20 @@ function main() {
         writeText(file, next);
         updated += 1;
       }
+      if (meta.canonical && meta.canonical.endsWith('/')) {
+        trailingSlashRoutes.push(`${routePath} -> ${meta.canonical}`);
+      }
     } catch (e) {
       log(`⚠️  Failed processing ${file}: ${e.message}`);
     }
   }
 
   log(`✅ Injected meta (canonical/og:url/description/keywords) and html lang into ${updated} HTML files under ${BUILD_ROOT}`);
+  log(
+    `📐 Trailing-slash canonicals (directory-only index pages): ${
+      trailingSlashRoutes.length ? trailingSlashRoutes.sort().join(', ') : 'none'
+    }`
+  );
 }
 
 main();
