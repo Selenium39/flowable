@@ -27,7 +27,7 @@ Spring 集成还具有部署资源的特殊功能。在表单引擎配置中，�
 
 这里有一个例子：
 
-    <bean id="formEngineConfiguration" class="org.flowable.spring.SpringFormEngineConfiguration">
+    <bean id="formEngineConfiguration" class="org.flowable.form.spring.SpringFormEngineConfiguration">
       ...
       <property name="deploymentResources"
         value="classpath*:/org/flowable/spring/test/autodeployment/autodeploy/*.form" />
