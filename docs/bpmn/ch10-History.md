@@ -140,7 +140,7 @@ keywords: Flowable,BPMN,历史数据,流程实例,历史查询,HistoryService,�
 
 ## 用于审计目的的历史记录
 
-当[配置](bpmn/ch10-History.md#history-configuration)至少为 audit 级别时，通过方法 FormService.submitStartFormData(String processDefinitionId, Map<String, String> properties) 和 FormService.submitTaskFormData(String taskId, Map<String, String> properties) 提交的所有属性都会被记录。
+当[配置](bpmn/ch10-History.md#历史配置)至少为 audit 级别时，通过方法 FormService.submitStartFormData(String processDefinitionId, Map<String, String> properties) 和 FormService.submitTaskFormData(String taskId, Map<String, String> properties) 提交的所有属性都会被记录。
 
 可以使用查询 API 获取表单属性，如下所示：
 

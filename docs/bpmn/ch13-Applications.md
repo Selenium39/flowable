@@ -561,4 +561,4 @@ Flowable应用程序是一个Spring Boot 2应用程序。
 ### 创建你自己的Spring Boot应用程序
 
 这是所有方法中最灵活和最强大的方法。
-要遵循此方法，请查看本文档的[Spring Boot入门](bpmn/ch05a-Spring-Boot.md#getting-started)部分。
+要遵循此方法，请查看本文档的[Spring Boot入门](bpmn/ch05a-Spring-Boot.md#入门)部分。

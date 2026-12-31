@@ -526,7 +526,7 @@ Flowable CMMN API 的设计与其他 Flowable API 和概念保持一致。因此
 
 #### 定义外部工作者任务
 
-外部工作者任务是作为专用的[任务](cmmn/ch06-cmmn.md#task)实现的,通过将任务的 *type* 设置为 *'external-worker'* 来定义。
+外部工作者任务是作为专用的[任务](cmmn/ch06-cmmn.md#任务)实现的,通过将任务的 *type* 设置为 *'external-worker'* 来定义。
 
 ```xml
 <task id="externalWorkerOrder" flowable:type="external-worker">
@@ -814,7 +814,7 @@ http 任务被可视化为一个带有左上角火箭图标的*任务*：
 当所有条件都解析为*true*时,哨兵就满足了。当一个条件评估为 true 时,这个结果会被存储并用于将来的评估。请注意,每当案例实例中发生变化时,都会评估处于*可用*状态的所有计划项实例的进入条件。
 一个计划项可以有多个哨兵。但是,当其中一个满足时,计划项就会从*可用*状态移动到*活动*状态。
 
-更多信息请参见[哨兵评估章节](cmmn/ch06-cmmn.md#sentry-evaluation)。
+更多信息请参见[哨兵评估章节](cmmn/ch06-cmmn.md#哨兵评估)。
 
 进入条件被可视化为计划项边界上的一个菱形(内部为白色):
 
@@ -831,7 +831,7 @@ http 任务被可视化为一个带有左上角火箭图标的*任务*：
 当所有条件都解析为*true*时,哨兵就满足了。当一个条件评估为 true 时,这个结果会被存储并用于将来的评估。请注意,每当案例实例中发生变化时,都会评估处于*活动*状态的所有计划项实例的退出条件。
 一个计划项可以有多个哨兵。但是,当其中一个满足时,计划项就会从*活动*状态移动到*退出*状态。
 
-更多信息请参见[哨兵评估章节](cmmn/ch06-cmmn.md#sentry-evaluation)。
+更多信息请参见[哨兵评估章节](cmmn/ch06-cmmn.md#哨兵评估)。
 
 退出条件被可视化为计划项边界上的一个菱形(内部为白色):
 
@@ -1329,7 +1329,7 @@ Flowable CMMN 模型中有一个扩展属性，用于对重复规则进行更多
 
 -   在表达式中进行空值检查，如 *${planItemInstance.getVariable('myVar') != null && planItemInstance.getVariable('myVar') == 'hello world'}*
 
--   或者（可能是最简单的），查看[表达式函数](cmmn/ch03-API.md#expression-functions)使用像 *${var:eq(myVar, 'hello world')}* 这样的函数，它会考虑到变量可能不存在的情况。
+-   或者（可能是最简单的），查看[表达式函数](cmmn/ch03-API.md#表达式函数)使用像 *${var:eq(myVar, 'hello world')}* 这样的函数，它会考虑到变量可能不存在的情况。
 
 **默认评估逻辑具有"记忆"功能，这意味着当哨兵的某个部分被满足时，引擎会在后续评估中存储并"记住"这一点。**
 

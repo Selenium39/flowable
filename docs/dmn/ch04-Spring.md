@@ -9,7 +9,7 @@ keywords: Flowable,DMN,Spring集成,DmnEngineFactoryBean,自动部署,决策管�
 
 ## DmnEngineFactoryBean
 
-DmnEngine 可以配置为常规的 Spring bean。集成的起点是 org.flowable.dmn.spring.DmnEngineFactoryBean 类。这个 bean 接收 DMN 引擎配置并创建 DMN 引擎。这意味着 Spring 的属性创建和配置与[配置章节](dmn/ch02-Configuration.md#creating-a-dmn-engine)中记录的相同。对于 Spring 集成，配置和引擎 bean 将如下所示：
+DmnEngine 可以配置为常规的 Spring bean。集成的起点是 org.flowable.dmn.spring.DmnEngineFactoryBean 类。这个 bean 接收 DMN 引擎配置并创建 DMN 引擎。这意味着 Spring 的属性创建和配置与[配置章节](dmn/ch02-Configuration.md#创建-dmn-引擎)中记录的相同。对于 Spring 集成，配置和引擎 bean 将如下所示：
 
     <bean id="dmnEngineConfiguration" class="org.flowable.dmn.spring.SpringDmnEngineConfiguration">
         ...
@@ -60,7 +60,7 @@ Spring 集成还有一个用于部署资源的特殊功能。在 DMN 引擎配�
 
 ## 单元测试
 
-在与 Spring 集成时，可以使用标准的 [Flowable 测试工具](dmn/ch03-API.md#unit-testing) 非常容易地测试决策。
+在与 Spring 集成时，可以使用标准的 [Flowable 测试工具](dmn/ch03-API.md#单元测试) 非常容易地测试决策。
 以下示例展示了如何在典型的基于 Spring 的 JUnit 4 和 5 测试中测试决策：
 
 **JUnit 5 测试**

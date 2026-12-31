@@ -44,7 +44,7 @@ keywords: Flowable部署,BPMN流程部署,业务文档包,BAR文件,流程版本
 
 ### 在流程中使用 Spring beans
 
-当表达式或脚本使用 Spring beans 时,在执行流程定义时,这些 beans 必须对引擎可用。如果您正在构建自己的 webapp 并按照[spring 集成部分](bpmn/ch05-Spring.md#spring-integration)中所述在上下文中配置流程引擎,这很简单。但请记住,如果使用它,您还应该使用该上下文更新 Flowable task 和 rest webapps。
+当表达式或脚本使用 Spring beans 时,在执行流程定义时,这些 beans 必须对引擎可用。如果您正在构建自己的 webapp 并按照[spring 集成部分](bpmn/ch05-Spring.md#processenginefactorybean)中所述在上下文中配置流程引擎,这很简单。但请记住,如果使用它,您还应该使用该上下文更新 Flowable task 和 rest webapps。
 
 ### 创建单个应用程序
 
@@ -209,9 +209,9 @@ BPMN 没有版本控制的概念。这实际上是好事,因为可执行的 BPMN
 
 ## 生成流程图
 
-如果在部署中没有提供图像,如[上一节](bpmn/ch06-Deployment.md#providing-a-process-diagram)所述,如果流程定义包含必要的'diagram interchange'信息,Flowable 引擎将生成流程图图像。
+如果在部署中没有提供图像,如[上一节](bpmn/ch06-Deployment.md#提供流程图)所述,如果流程定义包含必要的'diagram interchange'信息,Flowable 引擎将生成流程图图像。
 
-可以以与[在部署中提供图像](bpmn/ch06-Deployment.md#providing-a-process-diagram)完全相同的方式检索资源。
+可以以与[在部署中提供图像](bpmn/ch06-Deployment.md#提供流程图)完全相同的方式检索资源。
 
 ![deployment.image.generation](assets/bpmn/deployment.image.generation.png)
 

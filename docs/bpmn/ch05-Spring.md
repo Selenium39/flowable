@@ -9,7 +9,7 @@ keywords: Flowable,Spring集成,BPMN,流程引擎,事务管理,DataSource配置,
 
 ## ProcessEngineFactoryBean
 
-ProcessEngine 可以配置为一个普通的 Spring bean。集成的起点是 org.flowable.spring.ProcessEngineFactoryBean 类。该 bean 接收一个流程引擎配置并创建流程引擎。这意味着 Spring 的属性创建和配置与[配置章节](bpmn/ch03-Configuration.md#creating-a-processengine)中记录的相同。对于 Spring 集成,配置和引擎 bean 将如下所示:
+ProcessEngine 可以配置为一个普通的 Spring bean。集成的起点是 org.flowable.spring.ProcessEngineFactoryBean 类。该 bean 接收一个流程引擎配置并创建流程引擎。这意味着 Spring 的属性创建和配置与[配置章节](bpmn/ch03-Configuration.md#创建-processengine)中记录的相同。对于 Spring 集成,配置和引擎 bean 将如下所示:
 
     <bean id="processEngineConfiguration" class="org.flowable.spring.SpringProcessEngineConfiguration">
         ...
@@ -131,7 +131,7 @@ UserBean 如下所示。请记住,从上面的 Spring bean 配置中,我们将 r
 
 ## 表达式
 
-当使用 ProcessEngineFactoryBean 时,BPMN 流程中的所有[表达式](bpmn/ch04-API.md#expressions)默认也会"看到"所有 Spring bean。可以使用可配置的映射来限制要在表达式中公开的 bean(甚至没有)。下面的示例公开了一个单独的 bean(printer),可以在键"printer"下使用。**要完全不公开任何 bean,只需将空列表作为 SpringProcessEngineConfiguration 上的"beans"属性传递。当未设置"beans"属性时,上下文中的所有 Spring bean 都将可用。**
+当使用 ProcessEngineFactoryBean 时,BPMN 流程中的所有[表达式](bpmn/ch04-API.md#表达式)默认也会"看到"所有 Spring bean。可以使用可配置的映射来限制要在表达式中公开的 bean(甚至没有)。下面的示例公开了一个单独的 bean(printer),可以在键"printer"下使用。**要完全不公开任何 bean,只需将空列表作为 SpringProcessEngineConfiguration 上的"beans"属性传递。当未设置"beans"属性时,上下文中的所有 Spring bean 都将可用。**
 
     <bean id="processEngineConfiguration" class="org.flowable.spring.SpringProcessEngineConfiguration">
       ...
@@ -219,7 +219,7 @@ Spring 集成还具有用于部署资源的特殊功能。在流程引擎配置�
 
 ## 单元测试
 
-在与 Spring 集成时,可以使用标准的 [Flowable 测试工具](bpmn/ch04-API.md#unit-testing)非常轻松地测试业务流程。
+在与 Spring 集成时,可以使用标准的 [Flowable 测试工具](bpmn/ch04-API.md#单元测试)非常轻松地测试业务流程。
 以下示例显示了如何在典型的基于 Spring 的 JUnit 4 和 5 测试中测试业务流程:
 
 **JUnit 5 测试。**

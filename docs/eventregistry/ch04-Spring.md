@@ -9,7 +9,7 @@ keywords: Flowable,事件注册表,Spring集成,EventRegistryFactoryBean,自动�
 
 ## EventRegistryFactoryBean
 
-EventRegistryEngine 可以配置为常规的 Spring bean。集成的起点是 org.flowable.eventregistry.spring.EventRegistryFactoryBean 类。这个 bean 接收一个 Event Registry 引擎配置并创建 Event Registry 引擎。这意味着 Spring 的属性创建和配置与[配置章节](eventregistry/ch02-Configuration.md#creating-an-event-registry-engine)中记录的相同。对于 Spring 集成，配置和引擎 bean 将如下所示：
+EventRegistryEngine 可以配置为常规的 Spring bean。集成的起点是 org.flowable.eventregistry.spring.EventRegistryFactoryBean 类。这个 bean 接收一个 Event Registry 引擎配置并创建 Event Registry 引擎。这意味着 Spring 的属性创建和配置与[配置章节](eventregistry/ch02-Configuration.md#创建事件注册引擎)中记录的相同。对于 Spring 集成，配置和引擎 bean 将如下所示：
 
     <bean id="eventEngineConfiguration" class="org.flowable.eventregistry.spring.SpringEventRegistryEngineConfiguration">
         ...
@@ -60,7 +60,7 @@ Spring 集成还具有部署资源的特殊功能。在 Event Registry 引擎配
 
 ## 单元测试
 
-在与 Spring 集成时，可以使用标准的 [Flowable 测试工具](eventregistry/ch03-API.md#unit-testing) 非常容易地测试决策。
+在与 Spring 集成时，可以使用标准的 [Flowable 测试工具](eventregistry/ch03-API.md#单元测试) 非常容易地测试决策。
 以下示例展示了如何在典型的基于 Spring 的 JUnit 5 测试中测试决策：
 
 **JUnit 5 测试**

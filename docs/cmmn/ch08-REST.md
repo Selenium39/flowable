@@ -453,7 +453,7 @@ HTTP 响应的媒体类型始终为 application/json，除非请求二进制内�
 
 ## 部署
 
-**当使用 Tomcat 时，请阅读[在 Tomcat 中使用](#usage-in-tomcat)。**
+**当使用 Tomcat 时，请阅读[在 Tomcat 中使用](#在-tomcat-中使用)。**
 
 ### 部署列表
 
@@ -2955,4 +2955,4 @@ URL 参数：
 ## 作业管理
 
 CMMN REST API 允许完全访问管理异步作业、定时作业、挂起的作业和死信作业。
-该 API 与[BPMN 引擎的 API](../bpmn/ch14-REST#jobs)完全相同，只是将 `management` 替换为 `cmmn-management`。
+该 API 与[BPMN 引擎的 API](../bpmn/ch14-REST#作业)完全相同，只是将 `management` 替换为 `cmmn-management`。

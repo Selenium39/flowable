@@ -9,7 +9,7 @@ keywords: Flowable,DMN引擎,决策管理,配置XML,Spring集成,编程配置,Dm
 
 *Flowable DMN 引擎的结构与 Flowable 流程引擎非常相似。因此，文档的某些部分与流程引擎的对应部分非常相似。*
 
-Flowable DMN 引擎通过名为 flowable.dmn.cfg.xml 的 XML 文件进行配置。注意，如果你使用 [Spring 风格构建 DMN 引擎](dmn/ch04-Spring.md#spring-integration)，这种方式则**不适用**。
+Flowable DMN 引擎通过名为 flowable.dmn.cfg.xml 的 XML 文件进行配置。注意，如果你使用 [Spring 风格构建 DMN 引擎](dmn/ch04-Spring.md#dmnenginefactorybean)，这种方式则**不适用**。
 
 获取 DmnEngine 最简单的方法是使用 org.flowable.dmn.engine.DmnEngines 类：
 
@@ -47,7 +47,7 @@ DMNEngineConfiguration 对象也可以通过配置文件以编程方式创建。
       createDmnEngineConfigurationFromInputStream(InputStream inputStream);
       createDmnEngineConfigurationFromInputStream(InputStream inputStream, String beanName);
 
-也可以不使用配置文件，而是基于默认值创建配置（更多信息请参见[支持的不同类](dmn/ch02-Configuration.md#plug-into-process-engine)）。
+也可以不使用配置文件，而是基于默认值创建配置（更多信息请参见[支持的不同类](dmn/ch02-Configuration.md#dmnengineconfiguration-bean)）。
 
     DmnEngineConfiguration.createStandaloneDmnEngineConfiguration();
     DmnEngineConfiguration.createStandaloneInMemDmnEngineConfiguration();
@@ -71,7 +71,7 @@ flowable.dmn.cfg.xml 必须包含一个 ID 为 'dmnEngineConfiguration' 的 bean
 
 - **org.flowable.dmn.engine.impl.cfg.StandaloneInMemDmnEngineConfiguration**：这是一个用于单元测试的便利类。Flowable DMN 将负责事务处理。默认使用 H2 内存数据库。数据库将在引擎启动时创建，在关闭时删除。使用此类时，可能不需要额外的配置。
 
-- **org.flowable.dmn.spring.SpringDmnEngineConfiguration**：当在 Spring 环境中使用 DMN 引擎时使用。更多信息请参见 [Spring 集成部分](dmn/ch04-Spring.md#spring-integration)。
+- **org.flowable.dmn.spring.SpringDmnEngineConfiguration**：当在 Spring 环境中使用 DMN 引擎时使用。更多信息请参见 [Spring 集成部分](dmn/ch04-Spring.md#dmnenginefactorybean)。
 
 ## 集成到流程引擎
 
@@ -148,7 +148,7 @@ flowable.dmn.cfg.xml 必须包含一个 ID 为 'dmnEngineConfiguration' 的 bean
 
 无论你使用的是 JDBC 还是数据源方式，都可以设置以下属性：
 
-- **databaseType**：通常不需要指定此属性，因为它会从数据库连接元数据中自动检测。只有在自动检测失败的情况下才需要指定。可能的值：{h2, mysql, oracle, postgres, mssql, db2}。此设置将决定使用哪些创建/删除脚本和查询。有关支持的类型的概述，请参见[支持的数据库部分](dmn/ch02-Configuration.md#supported-databases)。
+- **databaseType**：通常不需要指定此属性，因为它会从数据库连接元数据中自动检测。只有在自动检测失败的情况下才需要指定。可能的值：{h2, mysql, oracle, postgres, mssql, db2}。此设置将决定使用哪些创建/删除脚本和查询。有关支持的类型的概述，请参见[支持的数据库部分](dmn/ch02-Configuration.md#支持的数据库)。
 
 - **databaseSchemaUpdate**：允许你设置在流程引擎启动和关闭时处理数据库架构的策略。
 
@@ -297,7 +297,7 @@ Flowable DMN 使用 [Liquibase](http://www.liquibase.org) 来跟踪、管理和�
 
 - 添加合适的数据库驱动程序
 
-- 将 Flowable 配置文件（*flowable.dmn.cfg.xml*）添加到你的类路径中，指向你的数据库（参见[数据库配置部分](dmn/ch02-Configuration.md#database-configuration)）
+- 将 Flowable 配置文件（*flowable.dmn.cfg.xml*）添加到你的类路径中，指向你的数据库（参见[数据库配置部分](dmn/ch02-Configuration.md#数据库配置)）
 
 - 执行 *DbSchemaCreate* 类的 main 方法
 

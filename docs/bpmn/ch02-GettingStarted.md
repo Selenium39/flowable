@@ -15,9 +15,9 @@ Flowable 是一个用 Java 编写的轻量级业务流程引擎。Flowable 流�
 所有设置 Flowable 的方式都有一个共同点,那就是核心引擎,它可以被视为一个服务集合,这些服务暴露 API 来管理和执行业务流程。
 以下的各个教程首先介绍如何设置和使用这个核心引擎。后面的章节建立在前面章节获得的知识之上。
 
-- [第一部分](#building-a-command-line-application)展示了如何以最简单的方式运行 Flowable:仅使用 Java SE 的常规 Java main。这里将解释许多核心概念和 API。
+- [第一部分](#构建命令行应用程序)展示了如何以最简单的方式运行 Flowable:仅使用 Java SE 的常规 Java main。这里将解释许多核心概念和 API。
 
-- [关于 Flowable REST API 的部分](#getting-started-with-the-flowable-rest-api)展示了如何通过 REST 运行和使用相同的 API。
+- [关于 Flowable REST API 的部分](#开始使用-flowable-rest-api)展示了如何通过 REST 运行和使用相同的 API。
 
 - [关于 Flowable REST App 的部分](ch13-Applications.md)将指导你了解使用开箱即用的示例 Flowable REST 应用程序的基础知识。
 
@@ -474,11 +474,11 @@ externalSystemCall took 1 milliseconds
 
 ## 开始使用 Flowable REST API
 
-本节展示与[前一节](#building-a-command-line-application)相同的示例:部署流程定义、启动流程实例、获取任务列表和完成任务。如果你还没有阅读该部分,建议浏览一下以了解其中的内容。
+本节展示与[前一节](#构建命令行应用程序)相同的示例:部署流程定义、启动流程实例、获取任务列表和完成任务。如果你还没有阅读该部分,建议浏览一下以了解其中的内容。
 
 这次使用的是 Flowable REST API 而不是 Java API。你很快就会注意到 REST API 与 Java API 非常匹配,了解其中一个就自动意味着你可以在另一个中找到方向。
 
-要获取 Flowable REST API 的完整详细概述,请查看 [REST API 章节](bpmn/ch14-REST.md#rest-api)。
+要获取 Flowable REST API 的完整详细概述,请查看 [REST API 章节](bpmn/ch14-REST.md#flowable-rest-基本原则)。
 
 ### 设置 REST 应用程序
 
@@ -560,4 +560,4 @@ curl --user rest-admin:test -H "Content-Type: application/json" -X POST -d '{ "a
 {"message":"Internal server error","exception":"couldn't instantiate class org.flowable.CallExternalSystemDelegate"}
 ```
 
-这意味着引擎找不到在服务任务中引用的 *CallExternalSystemDelegate* 类。要解决这个问题,需要将该类放在应用程序的类路径中(这将需要重启)。按照[本节](bpmn/ch02-GettingStarted.md#writing-a-javadelegate)中的描述创建该类,将其打包为 JAR,并放在 Tomcat 的 *webapps* 文件夹下的 flowable-rest 文件夹中的 *WEB-INF/lib* 文件夹中。
+这意味着引擎找不到在服务任务中引用的 *CallExternalSystemDelegate* 类。要解决这个问题,需要将该类放在应用程序的类路径中(这将需要重启)。按照[本节](bpmn/ch02-GettingStarted.md#编写-javadelegate)中的描述创建该类,将其打包为 JAR,并放在 Tomcat 的 *webapps* 文件夹下的 flowable-rest 文件夹中的 *WEB-INF/lib* 文件夹中。

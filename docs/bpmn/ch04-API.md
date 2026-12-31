@@ -7,7 +7,7 @@ keywords: Flowable,流程引擎API,BPMN,RepositoryService,线程安全,流程部
 
 ## Process Engine API 和服务
 
-Engine API 是与 Flowable 交互最常用的方式。主要的起点是 ProcessEngine,它可以通过[配置章节](bpmn/ch03-Configuration.md#creating-a-processengine)中描述的几种方式创建。通过 ProcessEngine,你可以获取包含工作流/BPM 方法的各种服务。ProcessEngine 和服务对象都是线程安全的,因此你可以在整个服务器中保持对它们的引用。
+Engine API 是与 Flowable 交互最常用的方式。主要的起点是 ProcessEngine,它可以通过[配置章节](bpmn/ch03-Configuration.md#创建-processengine)中描述的几种方式创建。通过 ProcessEngine,你可以获取包含工作流/BPM 方法的各种服务。ProcessEngine 和服务对象都是线程安全的,因此你可以在整个服务器中保持对它们的引用。
 
 ![api.services](assets/bpmn/api.services.png)
 
@@ -142,7 +142,7 @@ Flowable 中的基础异常是 org.flowable.engine.FlowableException,这是一�
     Object getVariable(String executionId, String variableName);
     <T> T getVariable(String executionId, String variableName, Class<T> variableClass);
 
-变量经常在[Java 委托](bpmn/ch07b-BPMN-Constructs.md#java-service-task)、[表达式](bpmn/ch04-API.md#expressions)、执行或任务监听器、脚本等中使用。在这些构造中,当前的*执行*或*任务*对象是可用的,可以用于变量的设置和/或检索。最简单的方法是:
+变量经常在[Java 委托](bpmn/ch07b-BPMN-Constructs.md#java-服务任务)、[表达式](bpmn/ch04-API.md#表达式)、执行或任务监听器、脚本等中使用。在这些构造中,当前的*执行*或*任务*对象是可用的,可以用于变量的设置和/或检索。最简单的方法是:
 
     execution.getVariables();
     execution.getVariables(Collection<String> variableNames);
@@ -249,7 +249,7 @@ Flowable 中的基础异常是 org.flowable.engine.FlowableException,这是一�
 
 Flowable 使用 UEL 进行表达式解析。UEL 是 *统一表达式语言(Unified Expression Language)* 的缩写,是 EE6 规范的一部分(详细信息请参见[EE6 规范](http://docs.oracle.com/javaee/6/tutorial/doc/gjddd.html))。
 
-表达式可以在[Java 服务任务](bpmn/ch07b-BPMN-Constructs.md#xml-representation)、[执行监听器](bpmn/ch07b-BPMN-Constructs.md#execution-listener)、[任务监听器](bpmn/ch07b-BPMN-Constructs.md#task-listener)和[条件序列流](bpmn/ch07b-BPMN-Constructs.md#xml-representation)等地方使用。虽然有两种类型的表达式,值表达式和方法表达式,但 Flowable 对此进行了抽象,因此在需要表达式的地方可以同时使用这两种类型。
+表达式可以在[Java 服务任务](bpmn/ch07b-BPMN-Constructs.md#java-服务任务)、[执行监听器](bpmn/ch07b-BPMN-Constructs.md#执行监听器)、[任务监听器](bpmn/ch07b-BPMN-Constructs.md#任务监听器)和[条件序列流](bpmn/ch07b-BPMN-Constructs.md#条件序列流)等地方使用。虽然有两种类型的表达式,值表达式和方法表达式,但 Flowable 对此进行了抽象,因此在需要表达式的地方可以同时使用这两种类型。
 
 - **值表达式**: 解析为一个值。默认情况下,所有流程变量都可以使用。此外,所有 spring-beans(如果使用 Spring)也可以在表达式中使用。一些例子:
 
@@ -278,7 +278,7 @@ Flowable 使用 UEL 进行表达式解析。UEL 是 *统一表达式语言(Unifi
 
 - variableContainer: 正在为其解析表达式的 VariableContainer。
 
-有关更具体的用法和示例,请查看[Spring 中的表达式](bpmn/ch05-Spring.md#expressions)、[Java 服务任务](bpmn/ch07b-BPMN-Constructs.md#xml-representation)、[执行监听器](bpmn/ch07b-BPMN-Constructs.md#execution-listener)、[任务监听器](bpmn/ch07b-BPMN-Constructs.md#task-listener)或[条件序列流](bpmn/ch07b-BPMN-Constructs.md#xml-representation)。
+有关更具体的用法和示例,请查看[Spring 中的表达式](bpmn/ch05-Spring.md#表达式)、[Java 服务任务](bpmn/ch07b-BPMN-Constructs.md#java-服务任务)、[执行监听器](bpmn/ch07b-BPMN-Constructs.md#执行监听器)、[任务监听器](bpmn/ch07b-BPMN-Constructs.md#任务监听器)或[条件序列流](bpmn/ch07b-BPMN-Constructs.md#条件序列流)。
 
 ## 表达式函数
 
@@ -512,6 +512,6 @@ contextInitialized 方法将委托给 ProcessEngines.init()。它将在类路径
 
     ProcessEngines.getProcessEngine("myName");
 
-当然,也可以使用创建流程引擎的任何变体,如[配置章节](bpmn/ch03-Configuration.md#creating-a-processengine)中所述。
+当然,也可以使用创建流程引擎的任何变体,如[配置章节](bpmn/ch03-Configuration.md#创建-processengine)中所述。
 
 context-listener 的 contextDestroyed 方法委托给 ProcessEngines.destroy()。这将正确关闭所有已初始化的流程引擎。

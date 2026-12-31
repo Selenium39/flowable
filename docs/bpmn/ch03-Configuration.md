@@ -7,7 +7,7 @@ keywords: Flowable配置,ProcessEngine创建,BPMN引擎设置,流程引擎初始
 
 ## 创建 ProcessEngine
 
-Flowable 流程引擎通过一个名为 flowable.cfg.xml 的 XML 文件进行配置。注意,如果你使用 [Spring 风格构建流程引擎](bpmn/ch05-Spring.md#spring-integration),这种方式则**不适用**。
+Flowable 流程引擎通过一个名为 flowable.cfg.xml 的 XML 文件进行配置。注意,如果你使用 [Spring 风格构建流程引擎](bpmn/ch05-Spring.md#processenginefactorybean),这种方式则**不适用**。
 
 获取 ProcessEngine 最简单的方式是使用 org.flowable.engine.ProcessEngines 类:
 
@@ -47,7 +47,7 @@ ProcessEngineConfiguration 对象也可以通过编程方式使用配置文件�
       createProcessEngineConfigurationFromInputStream(InputStream inputStream);
       createProcessEngineConfigurationFromInputStream(InputStream inputStream, String beanName);
 
-也可以不使用配置文件,而是基于默认值创建配置(更多信息请参见[支持的不同类](#configurationClasses))。
+也可以不使用配置文件,而是基于默认值创建配置(更多信息请参见[支持的不同类](#processengineconfiguration-bean))。
 
     ProcessEngineConfiguration.createStandaloneProcessEngineConfiguration();
     ProcessEngineConfiguration.createStandaloneInMemProcessEngineConfiguration();
@@ -73,7 +73,7 @@ flowable.cfg.xml 必须包含一个 id 为 'processEngineConfiguration' 的 bean
 
 -   **org.flowable.engine.impl.cfg.StandaloneInMemProcessEngineConfiguration**: 这是一个用于单元测试的便捷类。Flowable 将处理所有事务。默认使用 H2 内存数据库。数据库将在引擎启动时创建,在引擎关闭时删除。使用此类时,可能不需要额外配置(除非使用作业执行器或邮件功能等)。
 
--   **org.flowable.spring.SpringProcessEngineConfiguration**: 当在 Spring 环境中使用流程引擎时使用。更多信息请参见 [Spring 集成部分](bpmn/ch05-Spring.md#spring-integration)。
+-   **org.flowable.spring.SpringProcessEngineConfiguration**: 当在 Spring 环境中使用流程引擎时使用。更多信息请参见 [Spring 集成部分](bpmn/ch05-Spring.md#processenginefactorybean)。
 
 -   **org.flowable.engine.impl.cfg.JtaProcessEngineConfiguration**: 当引擎在独立模式下运行,使用 JTA 事务时使用。
 
@@ -125,7 +125,7 @@ flowable.cfg.xml 必须包含一个 id 为 'processEngineConfiguration' 的 bean
 
 无论你使用 JDBC 还是数据源方式,都可以设置以下属性:
 
--   **databaseType**: 通常不需要指定此属性,因为它会从数据库连接元数据中自动检测。只有在自动检测失败时才需要指定。可能的值: {h2, mysql, oracle, postgres, mssql, db2}。此设置将决定使用哪些创建/删除脚本和查询。有关支持的类型的概述,请参见[支持的数据库部分](bpmn/ch03-Configuration.md#supported-databases)。
+-   **databaseType**: 通常不需要指定此属性,因为它会从数据库连接元数据中自动检测。只有在自动检测失败时才需要指定。可能的值: {h2, mysql, oracle, postgres, mssql, db2}。此设置将决定使用哪些创建/删除脚本和查询。有关支持的类型的概述,请参见[支持的数据库部分](bpmn/ch03-Configuration.md#支持的数据库)。
 
 -   **databaseSchemaUpdate**: 设置在流程引擎启动和关闭时处理数据库 schema 的策略。
 
@@ -274,7 +274,7 @@ JNDI 数据源的配置会根据你使用的 servlet 容器应用程序而有所
 
 -   添加合适的数据库驱动
 
--   将 Flowable 配置文件(*flowable.cfg.xml*)添加到你的 classpath 中,并指向你的数据库(参见[数据库配置部分](bpmn/ch03-Configuration.md#database-configuration))
+-   将 Flowable 配置文件(*flowable.cfg.xml*)添加到你的 classpath 中,并指向你的数据库(参见[数据库配置部分](bpmn/ch03-Configuration.md#数据库配置))
 
 -   执行 *DbSchemaCreate* 类的 main 方法
 
@@ -282,7 +282,7 @@ JNDI 数据源的配置会根据你使用的 servlet 容器应用程序而有所
 
     flowable.{db}.{create|drop}.{type}.sql
 
-其中 *db* 是任何[支持的数据库](bpmn/ch03-Configuration.md#supported-databases)之一,*type* 是:
+其中 *db* 是任何[支持的数据库](bpmn/ch03-Configuration.md#支持的数据库)之一,*type* 是:
 
 -   **engine:** 引擎执行所需的表。必需。
 
@@ -366,11 +366,11 @@ AsyncExecutor 是一个管理线程池以触发定时器和其他异步任务的
 
 ## 邮件服务器配置
 
-配置邮件服务器是可选的。Flowable 支持在业务流程中发送电子邮件。要实际发送电子邮件,需要有效的 SMTP 邮件服务器配置。有关配置选项,请参见[电子邮件任务](bpmn/ch07b-BPMN-Constructs.md#mail-server-configuration)。
+配置邮件服务器是可选的。Flowable 支持在业务流程中发送电子邮件。要实际发送电子邮件,需要有效的 SMTP 邮件服务器配置。有关配置选项,请参见[电子邮件任务](bpmn/ch07b-BPMN-Constructs.md#邮件服务器配置)。
 
 ## 历史配置
 
-自定义历史存储的配置是可选的。这允许你调整影响引擎[历史功能](bpmn/ch10-History.md#history)的设置。更多详细信息请参见[历史配置](bpmn/ch10-History.md#history-configuration)。
+自定义历史存储的配置是可选的。这允许你调整影响引擎[历史功能](bpmn/ch10-History.md#查询历史)的设置。更多详细信息请参见[历史配置](bpmn/ch10-History.md#历史配置)。
 
     <property name="history" value="audit" />
 
@@ -438,11 +438,11 @@ Flowable 支持 SLF4j 的映射诊断上下文功能。以下基本信息会与�
 
 ## 事件处理器
 
-Flowable 引擎中的事件机制允许你在引擎内发生各种事件时得到通知。查看[所有支持的事件类型](bpmn/ch03-Configuration.md#supported-event-types)以了解可用事件的概述。
+Flowable 引擎中的事件机制允许你在引擎内发生各种事件时得到通知。查看[所有支持的事件类型](bpmn/ch03-Configuration.md#支持的事件类型)以了解可用事件的概述。
 
-与在分发任何类型的事件时都得到通知不同,你可以为特定类型的事件注册监听器。你可以通过以下方式添加引擎范围的事件监听器:[通过配置](bpmn/ch03-Configuration.md#configuration-and-setup)、[在运行时使用 API](bpmn/ch03-Configuration.md#adding-listeners-at-runtime)或者[在 BPMN XML 中为特定流程定义](bpmn/ch03-Configuration.md#adding-listeners-to-process-definitions)添加事件监听器。
+与在分发任何类型的事件时都得到通知不同,你可以为特定类型的事件注册监听器。你可以通过以下方式添加引擎范围的事件监听器:[通过配置](bpmn/ch03-Configuration.md#配置和设置)、[在运行时使用 API](bpmn/ch03-Configuration.md#在运行时添加监听器)或者[在 BPMN XML 中为特定流程定义](bpmn/ch03-Configuration.md#向流程定义添加监听器)添加事件监听器。
 
-所有分发的事件都是 org.flowable.engine.common.api.delegate.event.FlowableEvent 的子类型。事件会暴露(如果可用)类型、executionId、processInstanceId 和 processDefinitionId。某些事件包含与发生的事件相关的额外上下文,关于额外负载的更多信息可以在[所有支持的事件类型](bpmn/ch03-Configuration.md#supported-event-types)列表中找到。
+所有分发的事件都是 org.flowable.engine.common.api.delegate.event.FlowableEvent 的子类型。事件会暴露(如果可用)类型、executionId、processInstanceId 和 processDefinitionId。某些事件包含与发生的事件相关的额外上下文,关于额外负载的更多信息可以在[所有支持的事件类型](bpmn/ch03-Configuration.md#支持的事件类型)列表中找到。
 
 ### 事件监听器实现
 

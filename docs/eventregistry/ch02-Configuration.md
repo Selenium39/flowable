@@ -9,7 +9,7 @@ keywords: Flowable,事件注册表,引擎配置,XML配置,Spring集成,编程创
 
 *Flowable 事件注册引擎的结构与 Flowable 流程引擎非常相似。因此，文档的某些部分与其流程引擎对应部分非常相似。*
 
-Flowable 事件注册引擎通过名为 flowable.eventregistry.cfg.xml 的 XML 文件进行配置。注意，如果你使用[Spring 风格构建事件注册引擎](eventregistry/ch04-Spring.md#spring-integration)，这**不**适用。
+Flowable 事件注册引擎通过名为 flowable.eventregistry.cfg.xml 的 XML 文件进行配置。注意，如果你使用[Spring 风格构建事件注册引擎](eventregistry/ch04-Spring.md#eventregistryfactorybean)，这**不**适用。
 
 获取 EventRegistryEngine 最简单的方法是使用 org.flowable.eventregistry.engine.EventRegistryEngines 类：
 
@@ -47,7 +47,7 @@ EventRegistryEngineConfiguration 对象也可以使用配置文件以编程方�
       createEventRegistryEngineConfigurationFromInputStream(InputStream inputStream);
       createEventRegistryEngineConfigurationFromInputStream(InputStream inputStream, String beanName);
 
-也可以不使用配置文件，而是基于默认值创建配置（有关更多信息，请参见[支持的不同类](eventregistry/ch02-Configuration.md#plug-into-process-engine)）。
+也可以不使用配置文件，而是基于默认值创建配置（有关更多信息，请参见[支持的不同类](eventregistry/ch02-Configuration.md#eventregistryengineconfiguration-bean)）。
 
     EventRegistryEngineConfiguration.createStandaloneEventRegistryEngineConfiguration();
     EventRegistryEngineConfiguration.createStandaloneInMemEventRegistryEngineConfiguration();
@@ -71,7 +71,7 @@ flowable.eventregistry.cfg.xml 必须包含一个 ID 为 'eventRegistryEngineCon
 
 -   **org.flowable.eventregistry.impl.cfg.StandaloneInMemEventRegistryEngineConfiguration**：这是一个用于单元测试的便利类。Flowable 事件注册表将负责事务处理。默认使用 H2 内存数据库。数据库将在引擎启动时创建，在关闭时删除。使用此类时，可能不需要额外配置。
 
--   **org.flowable.eventregistry.spring.SpringEventRegistryEngineConfiguration**：当在 Spring 环境中使用事件注册引擎时使用。更多信息请参见[Spring 集成部分](eventregistry/ch04-Spring.md#spring-integration)。
+-   **org.flowable.eventregistry.spring.SpringEventRegistryEngineConfiguration**：当在 Spring 环境中使用事件注册引擎时使用。更多信息请参见[Spring 集成部分](eventregistry/ch04-Spring.md#eventregistryfactorybean)。
 
 ## 集成到流程引擎
 
@@ -128,7 +128,7 @@ flowable.eventregistry.cfg.xml 必须包含一个 ID 为 'eventRegistryEngineCon
 
 无论你使用的是 JDBC 还是数据源方法，都可以设置以下属性：
 
--   **databaseType**：通常不需要指定此属性，因为它会从数据库连接元数据中自动检测。只有在自动检测失败的情况下才需要指定。可能的值：{h2, mysql, oracle, postgres, mssql, db2}。此设置将决定使用哪些创建/删除脚本和查询。有关支持的类型概述，请参见[支持的数据库部分](eventregistry/ch02-Configuration.md#supported-databases)。
+-   **databaseType**：通常不需要指定此属性，因为它会从数据库连接元数据中自动检测。只有在自动检测失败的情况下才需要指定。可能的值：{h2, mysql, oracle, postgres, mssql, db2}。此设置将决定使用哪些创建/删除脚本和查询。有关支持的类型概述，请参见[支持的数据库部分](eventregistry/ch02-Configuration.md#支持的数据库)。
 
 -   **databaseSchemaUpdate**：允许你设置在流程引擎启动和关闭时处理数据库架构的策略。
 
@@ -274,7 +274,7 @@ Flowable 事件注册表使用 [Liquibase](http://www.liquibase.org) 来跟踪�
 
 -   添加合适的数据库驱动程序
 
--   将 Flowable 配置文件（*flowable.eventregistry.cfg.xml*）添加到你的类路径中，指向你的数据库（参见[数据库配置部分](eventregistry/ch02-Configuration.md#database-configuration)）
+-   将 Flowable 配置文件（*flowable.eventregistry.cfg.xml*）添加到你的类路径中，指向你的数据库（参见[数据库配置部分](eventregistry/ch02-Configuration.md#数据库配置)）
 
 -   执行 *DbSchemaCreate* 类的 main 方法
 

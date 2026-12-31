@@ -7,7 +7,7 @@ keywords: Flowable,DMN引擎,决策管理,DmnEngine配置,DmnRuleService,DmnRepo
 
 ## DMN 引擎 API 和服务
 
-DMN 引擎 API 是与 Flowable DMN 交互最常用的方式。核心起点是 DmnEngine，它可以通过[配置章节](dmn/ch02-Configuration.md#creating-a-dmn-engine)中描述的几种方式创建。通过 DmnEngine，你可以获取各种其他服务。
+DMN 引擎 API 是与 Flowable DMN 交互最常用的方式。核心起点是 DmnEngine，它可以通过[配置章节](dmn/ch02-Configuration.md#创建-dmn-引擎)中描述的几种方式创建。通过 DmnEngine，你可以获取各种其他服务。
 DmnEngine 和服务对象都是线程安全的。因此你可以在整个服务器中保持对其中一个的引用。
 
     DmnEngine dmnEngine = DmnEngines.getDefaultDmnEngine();
@@ -212,6 +212,6 @@ contextInitialized 方法将委托给 DmnEngines.init()。这将在类路径上�
     DmnEngines.getDmnEngine("myName");
 
 当然，也可以使用创建 DMN 引擎的任何变体，
-如[配置章节](dmn/ch02-Configuration.md#creating-a-dmn-engine)中所述。
+如[配置章节](dmn/ch02-Configuration.md#创建-dmn-引擎)中所述。
 
 上下文监听器的 contextDestroyed 方法委托给 DmnEngines.destroy()。这将正确关闭所有已初始化的 DMN 引擎。

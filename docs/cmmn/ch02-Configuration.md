@@ -7,7 +7,7 @@ keywords: Flowable,CMMN,流程引擎配置,XML配置,Spring集成,编程配置,�
 
 ## 创建 CmmnEngine
 
-Flowable CMMN 引擎通过一个名为 flowable.cmmn.cfg.xml 的 XML 文件进行配置。注意,如果你使用[Spring 风格构建流程引擎](cmmn/ch04-Spring.md#spring-integration),这种方式**不适用**。
+Flowable CMMN 引擎通过一个名为 flowable.cmmn.cfg.xml 的 XML 文件进行配置。注意,如果你使用[Spring 风格构建流程引擎](cmmn/ch04-Spring.md#cmmnenginefactorybean),这种方式**不适用**。
 
 获取 CmmnEngine 最简单的方法是使用 org.flowable.cmmn.engine.CmmnEngineConfiguration 类:
 
@@ -42,7 +42,7 @@ CmmnEngineConfiguration 对象也可以通过编程方式使用配置文件创�
       createCmmnEngineConfigurationFromInputStream(InputStream inputStream);
       createCmmnEngineConfigurationFromInputStream(InputStream inputStream, String beanName);
 
-也可以不使用配置文件,而是基于默认值创建配置(有关更多信息,请参见[不同支持的类](#configurationClasses))。
+也可以不使用配置文件,而是基于默认值创建配置(有关更多信息,请参见[不同支持的类](#cmmnengineconfiguration-bean))。
 
     CmmnEngineConfiguration.createStandaloneCmmnEngineConfiguration();
     CmmnEngineConfiguration.createStandaloneInMemCmmnEngineConfiguration();
@@ -65,7 +65,7 @@ flowable.cmmn.cfg.xml 必须包含一个 id 为 'cmmnEngineConfiguration' 的 be
 
 -   **org.flowable.cmmn.engine.impl.cfg.StandaloneInMemCmmnEngineConfiguration**: 这是一个用于单元测试的便利类。Flowable 将处理所有事务。默认使用 H2 内存数据库。数据库将在引擎启动时创建,在关闭时删除。使用此类时,可能不需要额外配置。
 
--   **org.flowable.cmmn.spring.SpringCmmnEngineConfiguration**: 在 Spring 环境中使用 CMMN 引擎时使用。更多信息请参见[Spring 集成部分](cmmn/ch04-Spring.md#spring-integration)。
+-   **org.flowable.cmmn.spring.SpringCmmnEngineConfiguration**: 在 Spring 环境中使用 CMMN 引擎时使用。更多信息请参见[Spring 集成部分](cmmn/ch04-Spring.md#cmmnenginefactorybean)。
 
 ## 数据库配置
 
@@ -115,7 +115,7 @@ flowable.cmmn.cfg.xml 必须包含一个 id 为 'cmmnEngineConfiguration' 的 be
 
 无论你使用 JDBC 还是数据源方法,都可以设置以下属性:
 
--   **databaseType**: 通常不需要指定此属性,因为它是从数据库连接元数据自动检测的。只有在自动检测失败时才需要指定。可能的值:{h2, mysql, oracle, postgres, mssql, db2}。此设置将决定使用哪些创建/删除脚本和查询。有关支持的类型的概述,请参见[支持的数据库部分](cmmn/ch02-Configuration.md#supported-databases)。
+-   **databaseType**: 通常不需要指定此属性,因为它是从数据库连接元数据自动检测的。只有在自动检测失败时才需要指定。可能的值:{h2, mysql, oracle, postgres, mssql, db2}。此设置将决定使用哪些创建/删除脚本和查询。有关支持的类型的概述,请参见[支持的数据库部分](cmmn/ch02-Configuration.md#支持的数据库)。
 
 -   **databaseSchemaUpdate**: 设置在流程引擎启动和关闭时处理数据库架构的策略。
 
@@ -259,7 +259,7 @@ JNDI 数据源的配置会根据你使用的 servlet 容器应用程序而有所
 
 -   添加合适的数据库驱动程序
 
--   将 Flowable 配置文件(*flowable.cmmn.cfg.xml*)添加到类路径中,指向你的数据库(参见[数据库配置部分](cmmn/ch02-Configuration.md#database-configuration))
+-   将 Flowable 配置文件(*flowable.cmmn.cfg.xml*)添加到类路径中,指向你的数据库(参见[数据库配置部分](cmmn/ch02-Configuration.md#数据库配置))
 
 -   执行 *DbSchemaCreate* 类的 main 方法
 
@@ -267,7 +267,7 @@ JNDI 数据源的配置会根据你使用的 servlet 容器应用程序而有所
 
     flowable.{db}.cmmn.create.sql
 
-其中 *db* 是任何[支持的数据库](cmmn/ch02-Configuration.md#supported-databases)。
+其中 *db* 是任何[支持的数据库](cmmn/ch02-Configuration.md#支持的数据库)。
 
 ## 数据库表名说明
 
@@ -304,7 +304,7 @@ Flowable CMMN 引擎的数据库名称都以 **ACT_CMMN_** 开头。第二部分
 
 ## 历史配置
 
-自定义历史存储的配置是可选的。这允许你调整影响引擎[历史功能](#history)的设置。有关更多详细信息,请参见[历史配置](#historyConfig)。
+自定义历史存储的配置是可选的。这允许你调整影响引擎[历史功能](#历史配置)的设置。有关更多详细信息,请参见[历史配置](#历史配置)。
 
     <property name="history" value="audit" />
 

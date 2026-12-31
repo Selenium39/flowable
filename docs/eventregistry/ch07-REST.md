@@ -279,7 +279,7 @@ HTTP 响应的媒体类型始终为 application/json,除非请求二进制内容
 
 ## 部署
 
-**当使用 Tomcat 时,请阅读[在 Tomcat 中使用](#usage-in-tomcat)。**
+**当使用 Tomcat 时,请阅读[在 Tomcat 中使用](#在-tomcat-中使用)。**
 
 ### 事件注册表部署列表
 

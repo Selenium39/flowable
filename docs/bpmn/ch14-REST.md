@@ -465,7 +465,7 @@ HTTP 响应的媒体类型始终为 application/json,除非请求的是二进制
 
 ## 部署
 
-**当使用 Tomcat 时,请阅读[在 Tomcat 中使用](#usage-In-tomcat)。**
+**当使用 Tomcat 时,请阅读[在 Tomcat 中使用](#在-tomcat-中使用)。**
 
 ### 部署列表
 
@@ -1441,7 +1441,7 @@ HTTP 响应的媒体类型始终为 application/json,除非请求的是二进制
       "date" : "2013-04-15T00:42:12Z"
     }
 
-参见挂起流程定义的 [JSON 请求体参数](#json-body-parameters)。
+参见挂起流程定义的 [JSON 请求体参数](#json-请求体参数)。
 
 <table>
 <caption>激活流程定义 - 响应码</caption>
@@ -2646,7 +2646,7 @@ HTTP 响应的媒体类型始终为 application/json,除非请求的是二进制
 
 *returnVariables* 属性可用于在响应中获取流程实例上下文中的现有变量。默认情况下不返回变量。
 
-请求体中只能使用 processDefinitionId、processDefinitionKey 或 message 其中之一。参数 businessKey、variables 和 tenantId 是可选的。如果省略 tenantId,将使用默认租户。有关变量格式的更多信息,请参见[REST 变量部分](#variable-representation)。请注意,提供的变量作用域会被忽略,流程变量始终是本地的。
+请求体中只能使用 processDefinitionId、processDefinitionKey 或 message 其中之一。参数 businessKey、variables 和 tenantId 是可选的。如果省略 tenantId,将使用默认租户。有关变量格式的更多信息,请参见[REST 变量部分](#变量表示)。请注意,提供的变量作用域会被忽略,流程变量始终是本地的。
 
 <table>
 <caption>启动流程实例 - 响应码</caption>
@@ -2850,9 +2850,9 @@ HTTP 响应的媒体类型始终为 application/json,除非请求的是二进制
       ]
     }
 
-请求体可以包含在[获取流程实例列表](bpmn/ch14-REST.md#list-of-process-instances) URL 查询中使用的所有可能过滤器。除此之外,还可以提供一个变量数组以包含在查询中,其格式[在此处描述](#json-query-variable-format)。
+请求体可以包含在[获取流程实例列表](bpmn/ch14-REST.md#获取流程实例列表) URL 查询中使用的所有可能过滤器。除此之外,还可以提供一个变量数组以包含在查询中,其格式[在此处描述](#json-查询变量格式)。
 
-可以对此 URL 使用通用的[分页和排序查询参数](#paging-and-sorting)。
+可以对此 URL 使用通用的[分页和排序查询参数](#分页和排序)。
 
 <table>
 <caption>查询流程实例 - 响应码</caption>
@@ -3385,7 +3385,7 @@ userId 和 type 都是必需的。
        ...
     ]
 
-可以在请求体数组中传递任意数量的变量。有关变量格式的更多信息,请参见[REST 变量部分](#variable-representation)。请注意,作用域会被忽略,只能在流程实例中设置本地变量。
+可以在请求体数组中传递任意数量的变量。有关变量格式的更多信息,请参见[REST 变量部分](#变量表示)。请注意,作用域会被忽略,只能在流程实例中设置本地变量。
 
 <table>
 <caption>在流程实例上创建(或更新)变量 - 响应码</caption>
@@ -3477,7 +3477,7 @@ userId 和 type 都是必需的。
         "value":123
      }
 
-有关变量格式的更多信息,请参见[REST 变量部分](#variable-representation)。请注意,作用域会被忽略,只能在流程实例中设置本地变量。
+有关变量格式的更多信息,请参见[REST 变量部分](#变量表示)。请注意,作用域会被忽略,只能在流程实例中设置本地变量。
 
 <table>
 <caption>更新流程实例的单个变量 - 响应码</caption>
@@ -4106,9 +4106,9 @@ userId 和 type 都是必需的。
       ]
     }
 
-请求体可以包含在[执行列表](bpmn/ch14-REST.md#list-of-executions) URL 查询中使用的所有可能的过滤条件。除此之外,还可以提供变量和流程实例变量数组以包含在查询中,其格式[在此处描述](#json-query-variable-format)。
+请求体可以包含在[执行列表](bpmn/ch14-REST.md#执行列表) URL 查询中使用的所有可能的过滤条件。除此之外,还可以提供变量和流程实例变量数组以包含在查询中,其格式[在此处描述](#json-查询变量格式)。
 
-可以对此 URL 使用通用的[分页和排序查询参数](#paging-and-sorting)。
+可以对此 URL 使用通用的[分页和排序查询参数](#分页和排序)。
 
 <table>
 <caption>查询执行 - 响应码</caption>
@@ -4374,7 +4374,7 @@ userId 和 type 都是必需的。
        }
     ]
 
-*注意,你只能提供具有相同作用域的变量。如果请求体数组包含来自混合作用域的变量,则请求会导致错误(400 - BAD REQUEST)。*可以在请求体数组中传入任意数量的变量。有关变量格式的更多信息,请参见[REST 变量部分](#variable-representation)。请注意,作用域会被忽略,只能在流程实例中设置本地变量。
+*注意,你只能提供具有相同作用域的变量。如果请求体数组包含来自混合作用域的变量,则请求会导致错误(400 - BAD REQUEST)。*可以在请求体数组中传入任意数量的变量。有关变量格式的更多信息,请参见[REST 变量部分](#变量表示)。请注意,作用域会被忽略,只能在流程实例中设置本地变量。
 
 <table>
 <caption>在执行上创建(或更新)变量 - 响应码</caption>
@@ -4464,7 +4464,7 @@ userId 和 type 都是必需的。
        "scope":"global"
     }
 
-有关变量格式的更多信息,请参见[REST 变量部分](#variable-representation)。
+有关变量格式的更多信息,请参见[REST 变量部分](#变量表示)。
 
 <table>
 <caption>更新执行的变量 - 响应码</caption>
@@ -5120,7 +5120,7 @@ userId 和 type 都是必需的。
       ]
     }
 
-所有支持的 JSON 参数字段与[获取任务集合](bpmn/ch14-REST.md#list-of-tasks)中的参数完全相同(除了 candidateGroupIn 仅在此 POST 任务查询 REST 服务中可用),但作为 JSON 请求体参数传入而不是 URL 参数,以允许更高级的查询并防止请求 URI 过长的错误。此外,查询还允许基于任务和流程变量进行过滤。taskVariables 和 processInstanceVariables 都是包含[此处所述格式](#json-query-variable-format)对象的 JSON 数组。
+所有支持的 JSON 参数字段与[获取任务集合](bpmn/ch14-REST.md#任务列表)中的参数完全相同(除了 candidateGroupIn 仅在此 POST 任务查询 REST 服务中可用),但作为 JSON 请求体参数传入而不是 URL 参数,以允许更高级的查询并防止请求 URI 过长的错误。此外,查询还允许基于任务和流程变量进行过滤。taskVariables 和 processInstanceVariables 都是包含[此处所述格式](#json-查询变量格式)对象的 JSON 数组。
 
 <table>
 <caption>查询任务 - 响应码</caption>
@@ -5237,7 +5237,7 @@ userId 和 type 都是必需的。
       "variables" : []
     }
 
-完成任务。可以使用 variables 属性传入可选的变量数组。有关变量格式的更多信息,请参见[REST 变量部分](#variable-representation)。请注意,提供的变量作用域会被忽略,变量会设置在父作用域中,除非本地作用域中存在变量,在这种情况下会被覆盖。这与 TaskService.completeTask(taskId, variables) 调用的行为相同。
+完成任务。可以使用 variables 属性传入可选的变量数组。有关变量格式的更多信息,请参见[REST 变量部分](#变量表示)。请注意,提供的变量作用域会被忽略,变量会设置在父作用域中,除非本地作用域中存在变量,在这种情况下会被覆盖。这与 TaskService.completeTask(taskId, variables) 调用的行为相同。
 
 注意,此 json 还接受 *transientVariables* 属性,其结构与 *variables* 属性相同。
 
@@ -5448,7 +5448,7 @@ userId 和 type 都是必需的。
       }
     ]
 
-变量以 JSON 数组形式返回。完整的响应描述可以在[REST 变量部分](#variable-representation)中找到。
+变量以 JSON 数组形式返回。完整的响应描述可以在[REST 变量部分](#变量表示)中找到。
 
 ### 获取任务的变量
 
@@ -5525,7 +5525,7 @@ userId 和 type 都是必需的。
       "value" : "Hello my friend"
     }
 
-完整的响应体描述可以在[REST 变量部分](#variable-representation)中找到。
+完整的响应体描述可以在[REST 变量部分](#变量表示)中找到。
 
 ### 获取变量的二进制数据
 
@@ -5648,7 +5648,7 @@ userId 和 type 都是必需的。
 - type: 创建的变量的类型。如果省略,则恢复为原始 JSON 值类型(string、boolean、integer 或 double)。
 - value: 变量值。
 
-有关变量格式的更多信息,请参见[REST 变量部分](#variable-representation)。
+有关变量格式的更多信息,请参见[REST 变量部分](#变量表示)。
 
 **成功响应体:**
 
@@ -5830,7 +5830,7 @@ userId 和 type 都是必需的。
 - type: 更新的变量的类型。如果省略,则恢复为原始 JSON 值类型(string、boolean、integer 或 double)。
 - value: 变量值。
 
-有关变量格式的更多信息,请参见[REST 变量部分](#variable-representation)。
+有关变量格式的更多信息,请参见[REST 变量部分](#变量表示)。
 
 **成功响应体:**
 
@@ -7517,7 +7517,7 @@ userId 和 type 都是必需的。
       ]
     }
 
-所有支持的 JSON 参数字段与[获取历史流程实例集合](bpmn/ch14-REST.md#list-of-historic-process-instances)中的参数完全相同,但作为 JSON 请求体参数而不是 URL 参数传递,以允许更高级的查询并防止请求 URI 过长的错误。此外,查询还允许基于流程变量进行过滤。variables 属性是一个 JSON 数组,包含[此处描述的格式](#json-query-variable-format)的对象。
+所有支持的 JSON 参数字段与[获取历史流程实例集合](bpmn/ch14-REST.md#获取历史流程实例列表)中的参数完全相同,但作为 JSON 请求体参数而不是 URL 参数传递,以允许更高级的查询并防止请求 URI 过长的错误。此外,查询还允许基于流程变量进行过滤。variables 属性是一个 JSON 数组,包含[此处描述的格式](#json-查询变量格式)的对象。
 
 <table>
 <caption>查询历史流程实例 - 响应码</caption>
@@ -8400,7 +8400,7 @@ userId 和 type 都是必需的。
       ]
     }
 
-所有支持的 JSON 参数字段与[获取历史任务实例集合](bpmn/ch14-REST.md#get-historic-task-instances)中的参数完全相同,但作为 JSON 请求体参数而不是 URL 参数传递,以允许更高级的查询并防止请求 URI 过长的错误。此外,查询还允许基于流程变量进行过滤。taskVariables 和 processVariables 属性是 JSON 数组,包含[此处描述的格式](#json-query-variable-format)的对象。
+所有支持的 JSON 参数字段与[获取历史任务实例集合](bpmn/ch14-REST.md#获取历史任务实例)中的参数完全相同,但作为 JSON 请求体参数而不是 URL 参数传递,以允许更高级的查询并防止请求 URI 过长的错误。此外,查询还允许基于流程变量进行过滤。taskVariables 和 processVariables 属性是 JSON 数组,包含[此处描述的格式](#json-查询变量格式)的对象。
 
 <table>
 <caption>查询历史任务实例 - 响应码</caption>
@@ -8739,7 +8739,7 @@ userId 和 type 都是必需的。
       "processDefinitionId" : "oneTaskProcess%3A1%3A4"
     }
 
-所有支持的 JSON 参数字段与[获取历史任务实例集合](bpmn/ch14-REST.md#get-historic-task-instances)中的参数完全相同,但作为 JSON 请求体参数而不是 URL 参数传递,以允许更高级的查询并防止请求 URI 过长的错误。
+所有支持的 JSON 参数字段与[获取历史任务实例集合](bpmn/ch14-REST.md#获取历史任务实例)中的参数完全相同,但作为 JSON 请求体参数而不是 URL 参数传递,以允许更高级的查询并防止请求 URI 过长的错误。
 
 <table>
 <caption>查询历史活动实例 - 响应码</caption>
@@ -8916,7 +8916,7 @@ userId 和 type 都是必需的。
       ]
     }
 
-所有支持的 JSON 参数字段与[获取历史流程实例集合](bpmn/ch14-REST.md#list-of-historic-variable-instances)中的参数完全相同,但作为 JSON 请求体参数而不是 URL 参数传递,以允许更高级的查询并防止请求 URI 过长的错误。此外,查询还允许基于流程变量进行过滤。variables 属性是一个 JSON 数组,包含[此处描述的格式](#json-query-variable-format)的对象。
+所有支持的 JSON 参数字段与[获取历史流程实例集合](bpmn/ch14-REST.md#获取历史变量实例列表)中的参数完全相同,但作为 JSON 请求体参数而不是 URL 参数传递,以允许更高级的查询并防止请求 URI 过长的错误。此外,查询还允许基于流程变量进行过滤。variables 属性是一个 JSON 数组,包含[此处描述的格式](#json-查询变量格式)的对象。
 
 <table>
 <caption>查询历史变量实例 - 响应码</caption>
@@ -9128,7 +9128,7 @@ userId 和 type 都是必需的。
       "processInstanceId" : "5",
     }
 
-所有支持的 JSON 参数字段与[获取历史流程实例集合](bpmn/ch14-REST.md#get-historic-detail)中的参数完全相同,但作为 JSON 请求体参数而不是 URL 参数传递,以允许更高级的查询并防止请求 URI 过长的错误。
+所有支持的 JSON 参数字段与[获取历史流程实例集合](bpmn/ch14-REST.md#获取历史详情)中的参数完全相同,但作为 JSON 请求体参数而不是 URL 参数传递,以允许更高级的查询并防止请求 URI 过长的错误。
 
 <table>
 <caption>查询历史详情 - 响应码</caption>

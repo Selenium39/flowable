@@ -72,19 +72,19 @@ process 元素有两个属性:
 
 ![financial.report.example.diagram](assets/bpmn/financial.report.example.diagram.png)
 
-我们看到的是一个 [none Start Event](bpmn/ch07b-BPMN-Constructs.md#None-start-event) (左侧的圆圈),后面是两个 [User Tasks](bpmn/ch07b-BPMN-Constructs.md#user-task): *'Write monthly financial report'* 和 *'Verify monthly financial report'*,最后以一个 [none end event](bpmn/ch07b-BPMN-Constructs.md#None-end-event) (右侧带粗边框的圆圈)结束。
+我们看到的是一个 [none Start Event](bpmn/ch07b-BPMN-Constructs.md#none-start-event) (左侧的圆圈),后面是两个 [User Tasks](bpmn/ch07b-BPMN-Constructs.md#用户任务): *'Write monthly financial report'* 和 *'Verify monthly financial report'*,最后以一个 [none end event](bpmn/ch07b-BPMN-Constructs.md#none-结束事件) (右侧带粗边框的圆圈)结束。
 
 ### XML 表示
 
 这个业务流程的 XML 版本(*FinancialReportProcess.bpmn20.xml*)如下所示。很容易识别出我们流程的主要元素(点击链接可以跳转到该 BPMN 2.0 构造的详细部分):
 
-- [(none) start event](bpmn/ch07b-BPMN-Constructs.md#None-start-event) 告诉我们流程的*入口点*在哪里。
+- [(none) start event](bpmn/ch07b-BPMN-Constructs.md#none-start-event) 告诉我们流程的*入口点*在哪里。
 
-- [User Tasks](bpmn/ch07b-BPMN-Constructs.md#user-task) 声明是我们流程中人工任务的表示。注意第一个任务分配给了 *accountancy* 组,而第二个任务分配给了 *management* 组。有关如何将用户和组分配给用户任务的更多信息,请参见[用户任务分配部分](bpmn/ch07b-BPMN-Constructs.md#user-assignment)。
+- [User Tasks](bpmn/ch07b-BPMN-Constructs.md#用户任务) 声明是我们流程中人工任务的表示。注意第一个任务分配给了 *accountancy* 组,而第二个任务分配给了 *management* 组。有关如何将用户和组分配给用户任务的更多信息,请参见[用户任务分配部分](bpmn/ch07b-BPMN-Constructs.md#用户分配)。
 
-- 当到达 [none end event](bpmn/ch07b-BPMN-Constructs.md#None-end-event) 时,流程结束。
+- 当到达 [none end event](bpmn/ch07b-BPMN-Constructs.md#none-结束事件) 时,流程结束。
 
-- 元素之间通过 [sequence flows](bpmn/ch07b-BPMN-Constructs.md#sequence-flow) 连接。这些序列流有源和目标,定义了序列流的*方向*。
+- 元素之间通过 [sequence flows](bpmn/ch07b-BPMN-Constructs.md#序列流) 连接。这些序列流有源和目标,定义了序列流的*方向*。
 
 <!-- -->
 
@@ -142,7 +142,7 @@ process 元素有两个属性:
 
 - BPMN 2.0 流程 XML 将被解析为内存中的对象模型,可以通过 Flowable API 进行操作。
 
-关于部署的更多信息可以在[部署专门章节](bpmn/ch06-Deployment.md#deployment)中找到。
+关于部署的更多信息可以在[部署专门章节](bpmn/ch06-Deployment.md#业务文档包)中找到。
 
 如该章节所述,部署可以通过多种方式进行。其中一种方式是通过 API,如下所示。注意所有与 Flowable 引擎的交互都是通过其*服务*进行的。
 
@@ -160,7 +160,7 @@ process 元素有两个属性:
 
 我们现在可以把这些都组合在一起,创建一个简单的 Java 程序。创建一个新的 Eclipse 项目并将 Flowable JAR 包和依赖项添加到其类路径中(这些可以在 Flowable 发行版的 *libs* 文件夹中找到)。在我们可以调用 Flowable 服务之前,我们必须首先构建一个 ProcessEngine,它给我们提供对服务的访问。这里我们使用 *'standalone'* 配置,它构建一个使用 demo 设置中使用的相同数据库的 ProcessEngine。
 
-你可以在[这里](assets/bpmn/FinancialReportProcess.bpmn20.xml)下载流程定义 XML。这个文件包含上面显示的 XML,但也包含必要的 BPMN [图表交换信息](bpmn/ch06-Deployment.md#generating-a-process-diagram),以在 Flowable 工具中可视化流程。
+你可以在[这里](assets/bpmn/FinancialReportProcess.bpmn20.xml)下载流程定义 XML。这个文件包含上面显示的 XML,但也包含必要的 BPMN [图表交换信息](bpmn/ch06-Deployment.md#生成流程图),以在 Flowable 工具中可视化流程。
 
     public static void main(String[] args) {
 

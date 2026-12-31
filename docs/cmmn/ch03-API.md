@@ -7,7 +7,7 @@ keywords: Flowable,CMMN API,案例管理,流程引擎,服务接口,CmmnEngine,�
 
 ## CMMN 流程引擎 API 和服务
 
-引擎 API 是与 Flowable 交互最常用的方式。主要的起点是 CmmnEngine,它可以通过[配置章节](cmmn/ch02-Configuration.md#creating-a-cmmnengine)中描述的几种方式创建。通过 CmmnEngine,你可以获取包含案例/CMMN 方法的各种服务。CmmnEngine 和服务对象都是线程安全的,因此你可以在整个服务器中保持对其中一个的引用。
+引擎 API 是与 Flowable 交互最常用的方式。主要的起点是 CmmnEngine,它可以通过[配置章节](cmmn/ch02-Configuration.md#创建-cmmnengine)中描述的几种方式创建。通过 CmmnEngine,你可以获取包含案例/CMMN 方法的各种服务。CmmnEngine 和服务对象都是线程安全的,因此你可以在整个服务器中保持对其中一个的引用。
 
     CmmnEngine cmmnEngine = CmmnEngineConfiguration.createStandaloneCmmnEngineConfiguration();
 

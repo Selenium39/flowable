@@ -109,7 +109,7 @@ Flowable 提供了不同的 ProcessEngineConfiguration 实现，主要取决于�
         <version>4.2.5.RELEASE</version>
     </dependency>
 
-Java SE 环境中的配置与[创建流程引擎](bpmn/ch03-Configuration.md#creating-a-processengine)一节中提供的示例完全相同，只需将 StandaloneProcessEngineConfiguration 替换为 CdiStandaloneProcessEngineConfiguration。
+Java SE 环境中的配置与[创建流程引擎](bpmn/ch03-Configuration.md#创建-processengine)一节中提供的示例完全相同，只需将 StandaloneProcessEngineConfiguration 替换为 CdiStandaloneProcessEngineConfiguration。
 
 ### 部署流程
 

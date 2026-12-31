@@ -19,7 +19,7 @@ keywords: Flowable,CMMN,案例部署,Java类路径,Spring集成,版本控制,服
 
 ### 在案例实例中使用 Spring beans
 
-当表达式或脚本使用 Spring beans 时,这些 beans 在执行案例定义时必须对引擎可用。如果您正在构建自己的 webapp 并按照[Spring 集成章节](cmmn/ch04-Spring.md#spring-integration)中所述在上下文中配置 CMMN 引擎,这很简单。但请记住,如果您使用它,您还应该使用该上下文更新 Flowable task 和 rest webapps。
+当表达式或脚本使用 Spring beans 时,这些 beans 在执行案例定义时必须对引擎可用。如果您正在构建自己的 webapp 并按照[Spring 集成章节](cmmn/ch04-Spring.md#cmmnenginefactorybean)中所述在上下文中配置 CMMN 引擎,这很简单。但请记住,如果您使用它,您还应该使用该上下文更新 Flowable task 和 rest webapps。
 
 ## 案例定义的版本控制
 

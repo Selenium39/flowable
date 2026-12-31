@@ -513,7 +513,7 @@ Flowable API 允许使用高级 API 与数据库交互。例如,对于检索数�
 
 实现此接口需要两个方法。第一个是 *configure* 方法,它接收一个 *ProcessEngineConfiguration* 实例作为参数。可以通过这种方式添加自定义配置,并且保证在**流程引擎创建之前,但在所有默认配置完成之后**调用此方法。另一个方法是 *getPriority* 方法,它允许在某些配置器相互依赖的情况下对配置器进行排序。
 
-这种配置器的一个例子是 [LDAP 集成](bpmn/ch16-Ldap.md#ldap-integration),其中配置器用于将默认的用户和组管理器类替换为能够处理 LDAP 用户存储的类。因此,配置器基本上允许对流程引擎进行相当大的更改或调整,适用于非常高级的用例。另一个例子是用自定义版本替换流程定义缓存:
+这种配置器的一个例子是 [LDAP 集成](bpmn/ch16-Ldap.md#使用方法),其中配置器用于将默认的用户和组管理器类替换为能够处理 LDAP 用户存储的类。因此,配置器基本上允许对流程引擎进行相当大的更改或调整,适用于非常高级的用例。另一个例子是用自定义版本替换流程定义缓存:
 
     public class ProcessDefinitionCacheConfigurator extends AbstractProcessEngineConfigurator {
 
@@ -557,7 +557,7 @@ Flowable API 允许使用高级 API 与数据库交互。例如,对于检索数�
 
 ## 通过覆盖标准 SessionFactory 实现自定义身份管理
 
-如果你不想使用完整的 *ProcessEngineConfigurator* 实现(如 [LDAP 集成](bpmn/ch16-Ldap.md#ldap-integration)),但仍然想要插入自定义的身份管理框架,那么你也可以覆盖 *IdmIdentityServiceImpl* 类或直接实现 *IdmIdentityService* 接口,并在 *ProcessEngineConfiguration* 中使用该实现类作为 *idmIdentityService* 属性。在 Spring 中,可以通过在 *ProcessEngineConfiguration* bean 定义中添加以下内容来轻松实现:
+如果你不想使用完整的 *ProcessEngineConfigurator* 实现(如 [LDAP 集成](bpmn/ch16-Ldap.md#使用方法)),但仍然想要插入自定义的身份管理框架,那么你也可以覆盖 *IdmIdentityServiceImpl* 类或直接实现 *IdmIdentityService* 接口,并在 *ProcessEngineConfiguration* 中使用该实现类作为 *idmIdentityService* 属性。在 Spring 中,可以通过在 *ProcessEngineConfiguration* bean 定义中添加以下内容来轻松实现:
 
     <bean id="processEngineConfiguration" class="...SomeProcessEngineConfigurationClass">
 
@@ -580,7 +580,7 @@ Flowable API 允许使用高级 API 与数据库交互。例如,对于检索数�
 
     UserQuery createUserQuery();
 
-[LDAP 集成](bpmn/ch16-Ldap.md#ldap-integration)的代码包含了如何实现此功能的完整示例。查看 Github 上的代码: [LDAPIdentityServiceImpl](https://github.com/flowable/flowable-engine/blob/master/modules/flowable-ldap/src/main/java/org/flowable/ldap/LDAPIdentityServiceImpl.java)。
+[LDAP 集成](bpmn/ch16-Ldap.md#使用方法)的代码包含了如何实现此功能的完整示例。查看 Github 上的代码: [LDAPIdentityServiceImpl](https://github.com/flowable/flowable-engine/blob/master/modules/flowable-ldap/src/main/java/org/flowable/ldap/LDAPIdentityServiceImpl.java)。
 
 ## 启用安全的 BPMN 2.0 XML
 
@@ -596,7 +596,7 @@ Flowable API 允许使用高级 API 与数据库交互。例如,对于检索数�
 
 ## 事件日志记录
 
-引入了事件日志记录机制。该日志记录机制建立在 Flowable 引擎的通用[事件机制](bpmn/ch03-Configuration.md#event-handlers)之上,默认情况下是禁用的。其思想是捕获来自引擎的事件,创建包含所有事件数据(及更多信息)的映射,并将其提供给 *org.flowable.engine.impl.event.logger.EventFlusher*,后者会将这些数据刷新到其他位置。默认情况下,使用简单的数据库支持的事件处理器/刷新器,它使用 Jackson 将上述映射序列化为 JSON,并将其作为 *EventLogEntryEntity* 实例存储在数据库中。默认情况下会创建此数据库日志记录所需的表(名为 *ACT_EVT_LOG*)。如果不使用事件日志记录,可以删除此表。
+引入了事件日志记录机制。该日志记录机制建立在 Flowable 引擎的通用[事件机制](bpmn/ch03-Configuration.md#事件处理器)之上,默认情况下是禁用的。其思想是捕获来自引擎的事件,创建包含所有事件数据(及更多信息)的映射,并将其提供给 *org.flowable.engine.impl.event.logger.EventFlusher*,后者会将这些数据刷新到其他位置。默认情况下,使用简单的数据库支持的事件处理器/刷新器,它使用 Jackson 将上述映射序列化为 JSON,并将其作为 *EventLogEntryEntity* 实例存储在数据库中。默认情况下会创建此数据库日志记录所需的表(名为 *ACT_EVT_LOG*)。如果不使用事件日志记录,可以删除此表。
 
 要启用数据库日志记录器:
 
@@ -624,7 +624,7 @@ EventLogger 类可以被扩展。特别是,如果不需要默认的数据库日�
 
 ## 安全脚本
 
-默认情况下,在使用[脚本任务](bpmn/ch07b-BPMN-Constructs.md#script-Task)时,执行的脚本具有与 Java 委托类似的功能。它可以完全访问 JVM,可以无限运行(由于无限循环)或使用大量内存。然而,Java 委托需要编写并放在类路径的 jar 中,并且它们与流程定义的生命周期不同。最终用户通常不会编写 Java 委托,因为这通常是开发人员的工作。
+默认情况下,在使用[脚本任务](bpmn/ch07b-BPMN-Constructs.md#脚本任务)时,执行的脚本具有与 Java 委托类似的功能。它可以完全访问 JVM,可以无限运行(由于无限循环)或使用大量内存。然而,Java 委托需要编写并放在类路径的 jar 中,并且它们与流程定义的生命周期不同。最终用户通常不会编写 Java 委托,因为这通常是开发人员的工作。
 
 另一方面,脚本是流程定义的一部分,其生命周期是相同的。脚本任务不需要额外的 jar 部署步骤,而是可以在流程定义部署后立即执行。有时,脚本任务的脚本不是由开发人员编写的。然而,这就带来了上述问题:脚本可以完全访问 JVM,并且在执行脚本时可能会阻塞许多系统资源。因此,允许任何人编写脚本都不是一个好主意。
 

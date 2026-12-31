@@ -35,7 +35,7 @@ BPMN 2.0 标准对所有相关方来说都是一件好事。最终用户不会�
 
 ### 定时器事件定义
 
-定时器事件是由定义的定时器触发的事件。它们可以用作[开始事件](bpmn/ch07b-BPMN-Constructs.md#timer-start-event)、[中间事件](bpmn/ch07b-BPMN-Constructs.md#intermediate-catching-events)或[边界事件](bpmn/ch07b-BPMN-Constructs.md#timer-boundary-event)。时间事件的行为取决于所使用的业务日历。每个定时器事件都有一个默认的业务日历,但业务日历也可以作为定时器事件定义的一部分提供。
+定时器事件是由定义的定时器触发的事件。它们可以用作[开始事件](bpmn/ch07b-BPMN-Constructs.md#定时器开始事件)、[中间事件](bpmn/ch07b-BPMN-Constructs.md#中间捕获事件)或[边界事件](bpmn/ch07b-BPMN-Constructs.md#定时器边界事件)。时间事件的行为取决于所使用的业务日历。每个定时器事件都有一个默认的业务日历,但业务日历也可以作为定时器事件定义的一部分提供。
 
     <timerEventDefinition flowable:businessCalendarName="custom">
         ...
@@ -87,7 +87,7 @@ BPMN 2.0 标准对所有相关方来说都是一件好事。最终用户不会�
 
 **注意:** 第一个符号表示秒,而不是普通 Unix cron 中的分钟。
 
-重复时间持续更适合处理相对定时器,这些定时器是相对于某个特定时间点计算的(例如,用户任务开始的时间),而 cron 表达式可以处理绝对定时器,这对于[定时器开始事件](bpmn/ch07b-BPMN-Constructs.md#description)特别有用。
+重复时间持续更适合处理相对定时器,这些定时器是相对于某个特定时间点计算的(例如,用户任务开始的时间),而 cron 表达式可以处理绝对定时器,这对于[定时器开始事件](bpmn/ch07b-BPMN-Constructs.md#定时器开始事件)特别有用。
 
 您可以对定时器事件定义使用表达式,通过这样做,您可以基于流程变量影响定时器定义。流程变量必须包含适当定时器类型的 ISO 8601(或周期类型的 cron)字符串。
 此外,对于持续时间,可以使用类型为 `java.time.Duration` 的变量或返回该类型的表达式。
@@ -102,7 +102,7 @@ BPMN 2.0 标准对所有相关方来说都是一件好事。最终用户不会�
 
 ### 错误事件定义
 
-**重要提示:** BPMN 错误与 Java 异常不是同一回事。事实上,两者毫无关联。BPMN 错误事件是一种对*业务异常*进行建模的方式。Java 异常通过[其特定的方式](bpmn/ch07b-BPMN-Constructs.md#handling-exceptions)处理。
+**重要提示:** BPMN 错误与 Java 异常不是同一回事。事实上,两者毫无关联。BPMN 错误事件是一种对*业务异常*进行建模的方式。Java 异常通过[其特定的方式](bpmn/ch07b-BPMN-Constructs.md#处理异常)处理。
 
     <endEvent id="myErrorEndEvent">
       <errorEventDefinition errorRef="myError" />
@@ -185,7 +185,7 @@ signalEventReceived(String signalName) 和 signalEventReceived(String signalName
 
 BPMN 不支持上述进程中描述的模式。其设想是在执行"do something"任务时抛出的错误被边界错误事件捕获,通过信号抛出事件传播到并行执行路径,然后中断"do something in parallel"任务。到目前为止,Flowable 会按预期执行。信号会传播到捕获边界事件并中断任务。**但是,由于信号的广播语义,它也会传播到所有其他订阅了该信号事件的进程实例。** 在这种情况下,这可能不是我们想要的。
 
-**注意:** 信号事件不会执行任何特定进程实例的关联。相反,它会广播给所有进程实例。如果你需要只将信号传递给特定的进程实例,请手动执行关联并使用 signalEventReceived(String signalName, String executionId) 以及适当的[查询机制](bpmn/ch07b-BPMN-Constructs.md#querying-for-signal-event-subscriptions)。
+**注意:** 信号事件不会执行任何特定进程实例的关联。相反,它会广播给所有进程实例。如果你需要只将信号传递给特定的进程实例,请手动执行关联并使用 signalEventReceived(String signalName, String executionId) 以及适当的[查询机制](bpmn/ch07b-BPMN-Constructs.md#查询信号事件订阅)。
 
 Flowable 通过将信号事件的 *scope* 属性设置为 *processInstance* 来解决这个问题。
 
@@ -340,7 +340,7 @@ none start event 的 XML 表示是普通的开始事件声明,没有任何子元
 
 #### XML 表示
 
-定时器开始事件的 XML 表示是普通的开始事件声明,带有定时器定义子元素。配置详情请参考[定时器定义](bpmn/ch07b-BPMN-Constructs.md#timer-event-definitions)。
+定时器开始事件的 XML 表示是普通的开始事件声明,带有定时器定义子元素。配置详情请参考[定时器定义](bpmn/ch07b-BPMN-Constructs.md#定时器事件定义)。
 
 示例:流程将从 2011 年 3 月 11 日 12:13 开始,每隔 5 分钟启动一次,共启动 4 次
 
@@ -362,7 +362,7 @@ none start event 的 XML 表示是普通的开始事件声明,没有任何子元
 
 #### 描述
 
-[消息](bpmn/ch07b-BPMN-Constructs.md#message-event-definitions)开始事件可用于使用命名消息启动流程实例。这实际上允许我们使用消息名称从一组可选的开始事件中*选择*正确的开始事件。
+[消息](bpmn/ch07b-BPMN-Constructs.md#message-event-定义)开始事件可用于使用命名消息启动流程实例。这实际上允许我们使用消息名称从一组可选的开始事件中*选择*正确的开始事件。
 
 当**部署**带有一个或多个消息开始事件的流程定义时,需要注意以下几点:
 
@@ -429,7 +429,7 @@ messageName 是在 messageEventDefinition 的 messageRef 属性引用的 message
 
 #### 描述
 
-[信号](bpmn/ch07b-BPMN-Constructs.md#signal-event-definitions)开始事件可用于使用命名信号启动流程实例。信号可以通过中间信号抛出事件从流程实例内部"触发",也可以通过 API (*runtimeService.signalEventReceivedXXX* 方法)触发。在这两种情况下,所有具有相同名称的信号开始事件的流程定义都将被启动。
+[信号](bpmn/ch07b-BPMN-Constructs.md#信号事件定义)开始事件可用于使用命名信号启动流程实例。信号可以通过中间信号抛出事件从流程实例内部"触发",也可以通过 API (*runtimeService.signalEventReceivedXXX* 方法)触发。在这两种情况下,所有具有相同名称的信号开始事件的流程定义都将被启动。
 
 注意,在这两种情况下,都可以在同步和异步启动流程实例之间进行选择。
 
@@ -461,7 +461,7 @@ messageName 是在 messageEventDefinition 的 messageRef 属性引用的 message
 
 #### 描述
 
-[错误](bpmn/ch07b-BPMN-Constructs.md#error-event-definitions)开始事件可用于触发事件子流程。**错误开始事件不能用于启动流程实例**。
+[错误](bpmn/ch07b-BPMN-Constructs.md#错误事件定义)开始事件可用于触发事件子流程。**错误开始事件不能用于启动流程实例**。
 
 错误开始事件始终是中断的。
 
@@ -505,7 +505,7 @@ none 结束事件的 XML 表示是普通的结束事件声明,没有任何子元
 
 #### 描述
 
-当流程执行到达**错误结束事件**时,当前执行路径结束并抛出一个错误。这个错误可以被[匹配的中间边界错误事件](bpmn/ch07b-BPMN-Constructs.md#error-boundary-event)捕获。如果找不到匹配的边界错误事件,将抛出异常。
+当流程执行到达**错误结束事件**时,当前执行路径结束并抛出一个错误。这个错误可以被[匹配的中间边界错误事件](bpmn/ch07b-BPMN-Constructs.md#错误边界事件)捕获。如果找不到匹配的边界错误事件,将抛出异常。
 
 #### 图形标记
 
@@ -624,7 +624,7 @@ none 结束事件的 XML 表示是普通的结束事件声明,没有任何子元
 
 #### XML 表示
 
-定时器边界事件被定义为一个[常规边界事件](bpmn/ch07b-BPMN-Constructs.md#boundary-events)。在这种情况下,特定类型的子元素是 **timerEventDefinition** 元素。
+定时器边界事件被定义为一个[常规边界事件](bpmn/ch07b-BPMN-Constructs.md#边界事件)。在这种情况下,特定类型的子元素是 **timerEventDefinition** 元素。
 
     <boundaryEvent id="escalationTimer" cancelActivity="true" attachedToRef="firstLineSupport">
       <timerEventDefinition>
@@ -632,7 +632,7 @@ none 结束事件的 XML 表示是普通的结束事件声明,没有任何子元
       </timerEventDefinition>
     </boundaryEvent>
 
-有关定时器配置的详细信息,请参阅[定时器事件定义](bpmn/ch07b-BPMN-Constructs.md#timer-event-definitions)。
+有关定时器配置的详细信息,请参阅[定时器事件定义](bpmn/ch07b-BPMN-Constructs.md#定时器事件定义)。
 
 在图形表示中,如上例所示,圆圈的线条是虚线的:
 
@@ -658,7 +658,7 @@ none 结束事件的 XML 表示是普通的结束事件声明,没有任何子元
 
 活动边界上的中间*捕获*错误,或简称为**边界错误事件**,用于捕获在其所定义的活动范围内抛出的错误。
 
-在[嵌入式子流程](bpmn/ch07b-BPMN-Constructs.md#aocess)或[调用活动](bpmn/ch07b-BPMN-Constructs.md#call-activity-(sub-process))上定义边界错误事件最有意义,因为子流程为其内部的所有活动创建了一个作用域。错误由[错误结束事件](bpmn/ch07b-BPMN-Constructs.md#error-end-event)抛出。这样的错误会向上传播到其父作用域,直到找到一个定义了与错误事件定义匹配的边界错误事件的作用域。
+在[嵌入式子流程](bpmn/ch07b-BPMN-Constructs.md#子流程)或[调用活动](bpmn/ch07b-BPMN-Constructs.md#调用活动子流程)上定义边界错误事件最有意义,因为子流程为其内部的所有活动创建了一个作用域。错误由[错误结束事件](bpmn/ch07b-BPMN-Constructs.md#错误结束事件)抛出。这样的错误会向上传播到其父作用域,直到找到一个定义了与错误事件定义匹配的边界错误事件的作用域。
 
 当捕获到错误事件时,定义了边界事件的活动会被销毁,同时也会销毁其中的所有当前执行(并发活动、嵌套子流程等)。流程执行将沿着边界事件的传出序列流继续。
 
@@ -670,13 +670,13 @@ none 结束事件的 XML 表示是普通的结束事件声明,没有任何子元
 
 #### XML 表示
 
-边界错误事件被定义为一个典型的[边界事件](bpmn/ch07b-BPMN-Constructs.md#boundary-events):
+边界错误事件被定义为一个典型的[边界事件](bpmn/ch07b-BPMN-Constructs.md#边界事件):
 
     <boundaryEvent id="catchError" attachedToRef="mySubProcess">
       <errorEventDefinition errorRef="myError"/>
     </boundaryEvent>
 
-与[错误结束事件](bpmn/ch07b-BPMN-Constructs.md#error-end-event)一样,*errorRef* 引用了在流程元素外部定义的错误:
+与[错误结束事件](bpmn/ch07b-BPMN-Constructs.md#错误结束事件)一样,*errorRef* 引用了在流程元素外部定义的错误:
 
     <error id="myError" errorCode="123" />
     ...
@@ -703,7 +703,7 @@ none 结束事件的 XML 表示是普通的结束事件声明,没有任何子元
 
 #### 描述
 
-活动边界上的中间*捕获*[信号](bpmn/ch07b-BPMN-Constructs.md#signal-event-definitions),或简称为**边界信号事件**,用于捕获与引用的信号定义具有相同信号名称的信号。
+活动边界上的中间*捕获*[信号](bpmn/ch07b-BPMN-Constructs.md#信号事件定义),或简称为**边界信号事件**,用于捕获与引用的信号定义具有相同信号名称的信号。
 
 **注意:** 与其他事件(如边界错误事件)不同,边界信号事件不仅捕获从其所附加的作用域抛出的信号事件。相反,信号事件具有全局作用域(广播语义),这意味着信号可以从任何地方抛出,甚至可以从不同的流程实例抛出。
 
@@ -717,7 +717,7 @@ none 结束事件的 XML 表示是普通的结束事件声明,没有任何子元
 
 #### XML 表示
 
-边界信号事件被定义为一个典型的[边界事件](bpmn/ch07b-BPMN-Constructs.md#boundary-events):
+边界信号事件被定义为一个典型的[边界事件](bpmn/ch07b-BPMN-Constructs.md#边界事件):
 
     <boundaryEvent id="boundary" attachedToRef="task" cancelActivity="true">
         <signalEventDefinition signalRef="alertSignal"/>
@@ -725,13 +725,13 @@ none 结束事件的 XML 表示是普通的结束事件声明,没有任何子元
 
 #### 示例
 
-参见[信号事件定义](bpmn/ch07b-BPMN-Constructs.md#signal-event-definitions)章节。
+参见[信号事件定义](bpmn/ch07b-BPMN-Constructs.md#信号事件定义)章节。
 
 ### 消息边界事件
 
 #### 描述
 
-活动边界上的中间*捕获*[消息](bpmn/ch07b-BPMN-Constructs.md#message-event-definitions),或简称为**边界消息事件**,用于捕获与引用的消息定义具有相同消息名称的消息。
+活动边界上的中间*捕获*[消息](bpmn/ch07b-BPMN-Constructs.md#message-event-定义),或简称为**边界消息事件**,用于捕获与引用的消息定义具有相同消息名称的消息。
 
 #### 图形标记
 
@@ -743,7 +743,7 @@ none 结束事件的 XML 表示是普通的结束事件声明,没有任何子元
 
 #### XML 表示
 
-边界消息事件被定义为一个典型的[边界事件](bpmn/ch07b-BPMN-Constructs.md#boundary-events):
+边界消息事件被定义为一个典型的[边界事件](bpmn/ch07b-BPMN-Constructs.md#边界事件):
 
     <boundaryEvent id="boundary" attachedToRef="task" cancelActivity="true">
         <messageEventDefinition messageRef="newCustomerMessage"/>
@@ -751,7 +751,7 @@ none 结束事件的 XML 表示是普通的结束事件声明,没有任何子元
 
 #### 示例
 
-参见[消息事件定义](bpmn/ch07b-BPMN-Constructs.md#message-event-definitions)章节。
+参见[消息事件定义](bpmn/ch07b-BPMN-Constructs.md#message-event-定义)章节。
 
 ### 取消边界事件
 
@@ -773,7 +773,7 @@ none 结束事件的 XML 表示是普通的结束事件声明,没有任何子元
 
 #### XML 表示
 
-取消边界事件被定义为一个典型的[边界事件](bpmn/ch07b-BPMN-Constructs.md#boundary-events):
+取消边界事件被定义为一个典型的[边界事件](bpmn/ch07b-BPMN-Constructs.md#边界事件):
 
     <boundaryEvent id="boundary" attachedToRef="transaction" >
               <cancelEventDefinition />
@@ -809,7 +809,7 @@ none 结束事件的 XML 表示是普通的结束事件声明,没有任何子元
 
 #### XML 表示
 
-补偿边界事件被定义为一个典型的[边界事件](bpmn/ch07b-BPMN-Constructs.md#boundary-events):
+补偿边界事件被定义为一个典型的[边界事件](bpmn/ch07b-BPMN-Constructs.md#边界事件):
 
     <boundaryEvent id="compensateBookHotelEvt" attachedToRef="bookHotel" >
         <compensateEventDefinition />
@@ -850,7 +850,7 @@ none 结束事件的 XML 表示是普通的结束事件声明,没有任何子元
 
 #### XML 表示
 
-定时器中间事件被定义为一个[中间捕获事件](bpmn/ch07b-BPMN-Constructs.md#intermediate-catching-events)。在这种情况下,特定类型的子元素是 **timerEventDefinition** 元素。
+定时器中间事件被定义为一个[中间捕获事件](bpmn/ch07b-BPMN-Constructs.md#中间捕获事件)。在这种情况下,特定类型的子元素是 **timerEventDefinition** 元素。
 
     <intermediateCatchEvent id="timer">
       <timerEventDefinition>
@@ -858,13 +858,13 @@ none 结束事件的 XML 表示是普通的结束事件声明,没有任何子元
       </timerEventDefinition>
     </intermediateCatchEvent>
 
-有关定时器配置的详细信息,请参阅[定时器事件定义](bpmn/ch07b-BPMN-Constructs.md#timer-event-definitions)。
+有关定时器配置的详细信息,请参阅[定时器事件定义](bpmn/ch07b-BPMN-Constructs.md#定时器事件定义)。
 
 ### 信号中间捕获事件
 
 #### 描述
 
-中间*捕获*[信号](bpmn/ch07b-BPMN-Constructs.md#signal-event-definitions)事件捕获与引用的信号定义具有相同信号名称的信号。
+中间*捕获*[信号](bpmn/ch07b-BPMN-Constructs.md#信号事件定义)事件捕获与引用的信号定义具有相同信号名称的信号。
 
 **注意:** 与其他事件(如错误事件)不同,如果信号被捕获,它不会被消耗。如果您有两个活动的信号边界事件捕获相同的信号事件,两个边界事件都会被触发,即使它们属于不同的流程实例。
 
@@ -876,7 +876,7 @@ none 结束事件的 XML 表示是普通的结束事件声明,没有任何子元
 
 #### XML 表示
 
-信号中间事件被定义为一个[中间捕获事件](bpmn/ch07b-BPMN-Constructs.md#intermediate-catching-events)。在这种情况下,特定类型的子元素是 **signalEventDefinition** 元素。
+信号中间事件被定义为一个[中间捕获事件](bpmn/ch07b-BPMN-Constructs.md#中间捕获事件)。在这种情况下,特定类型的子元素是 **signalEventDefinition** 元素。
 
     <intermediateCatchEvent id="signal">
       <signalEventDefinition signalRef="newCustomerSignal" />
@@ -884,13 +884,13 @@ none 结束事件的 XML 表示是普通的结束事件声明,没有任何子元
 
 #### 示例
 
-参见[信号事件定义](bpmn/ch07b-BPMN-Constructs.md#signal-event-definitions)章节。
+参见[信号事件定义](bpmn/ch07b-BPMN-Constructs.md#信号事件定义)章节。
 
 ### 消息中间捕获事件
 
 #### 描述
 
-中间*捕获*[消息](bpmn/ch07b-BPMN-Constructs.md#message-event-definitions)事件捕获具有指定名称的消息。
+中间*捕获*[消息](bpmn/ch07b-BPMN-Constructs.md#message-event-定义)事件捕获具有指定名称的消息。
 
 #### 图形标记
 
@@ -900,7 +900,7 @@ none 结束事件的 XML 表示是普通的结束事件声明,没有任何子元
 
 #### XML 表示
 
-消息中间事件被定义为一个[中间捕获事件](bpmn/ch07b-BPMN-Constructs.md#intermediate-catching-events)。在这种情况下,特定类型的子元素是 **messageEventDefinition** 元素。
+消息中间事件被定义为一个[中间捕获事件](bpmn/ch07b-BPMN-Constructs.md#中间捕获事件)。在这种情况下,特定类型的子元素是 **messageEventDefinition** 元素。
 
     <intermediateCatchEvent id="message">
       <messageEventDefinition signalRef="newCustomerMessage" />
@@ -908,7 +908,7 @@ none 结束事件的 XML 表示是普通的结束事件声明,没有任何子元
 
 #### 示例
 
-参见[消息事件定义](bpmn/ch07b-BPMN-Constructs.md#message-event-definitions)章节。
+参见[消息事件定义](bpmn/ch07b-BPMN-Constructs.md#message-event-定义)章节。
 
 ### 中间抛出事件
 
@@ -930,7 +930,7 @@ none 结束事件的 XML 表示是普通的结束事件声明,没有任何子元
 
 ![bpmn.intermediate.none.event](assets/bpmn/bpmn.intermediate.none.event.png)
 
-通过添加[执行监听器](bpmn/ch07b-BPMN-Constructs.md#execution-listener),这可以成为监控某些 KPI 的好钩子。
+通过添加[执行监听器](bpmn/ch07b-BPMN-Constructs.md#执行监听器),这可以成为监控某些 KPI 的好钩子。
 
     <intermediateThrowEvent id="noneEvent">
       <extensionElements>
@@ -944,7 +944,7 @@ none 结束事件的 XML 表示是普通的结束事件声明,没有任何子元
 
 #### 描述
 
-中间*抛出*[信号](bpmn/ch07b-BPMN-Constructs.md#signal-event-definitions)事件为已定义的信号抛出一个信号事件。
+中间*抛出*[信号](bpmn/ch07b-BPMN-Constructs.md#信号事件定义)事件为已定义的信号抛出一个信号事件。
 
 在 Flowable 中,信号会广播给所有活动的处理器(换句话说,所有捕获信号事件)。信号可以同步或异步发布。
 
@@ -960,7 +960,7 @@ none 结束事件的 XML 表示是普通的结束事件声明,没有任何子元
 
 #### XML 表示
 
-信号中间事件被定义为一个[中间抛出事件](bpmn/ch07b-BPMN-Constructs.md#intermediate-throwing-event)。在这种情况下,特定类型的子元素是 **signalEventDefinition** 元素。
+信号中间事件被定义为一个[中间抛出事件](bpmn/ch07b-BPMN-Constructs.md#中间抛出事件)。在这种情况下,特定类型的子元素是 **signalEventDefinition** 元素。
 
     <intermediateThrowEvent id="signal">
       <signalEventDefinition signalRef="newCustomerSignal" />
@@ -974,7 +974,7 @@ none 结束事件的 XML 表示是普通的结束事件声明,没有任何子元
 
 #### 示例
 
-参见[信号事件定义](bpmn/ch07b-BPMN-Constructs.md#signal-event-definitions)章节。
+参见[信号事件定义](bpmn/ch07b-BPMN-Constructs.md#信号事件定义)章节。
 
 ### 补偿中间抛出事件
 
@@ -1024,7 +1024,7 @@ none 结束事件的 XML 表示是普通的结束事件声明,没有任何子元
 
 #### XML 表示
 
-补偿中间事件被定义为一个[中间抛出事件](bpmn/ch07b-BPMN-Constructs.md#intermediate-throwing-event)。在这种情况下,特定类型的子元素是 **compensateEventDefinition** 元素。
+补偿中间事件被定义为一个[中间抛出事件](bpmn/ch07b-BPMN-Constructs.md#中间抛出事件)。在这种情况下,特定类型的子元素是 **compensateEventDefinition** 元素。
 
     <intermediateThrowEvent id="throwCompensation">
         <compensateEventDefinition />
@@ -1078,7 +1078,7 @@ none 结束事件的 XML 表示是普通的结束事件声明,没有任何子元
       </conditionExpression>
     </sequenceFlow>
 
-目前,条件表达式**只能与 UEL 一起使用**。有关这些内容的详细信息,请参见[表达式](bpmn/ch04-API.md#expressions)章节。使用的表达式应解析为布尔值,否则在评估条件时会抛出异常。
+目前,条件表达式**只能与 UEL 一起使用**。有关这些内容的详细信息,请参见[表达式](bpmn/ch04-API.md#表达式)章节。使用的表达式应解析为布尔值,否则在评估条件时会抛出异常。
 
 - 下面的示例以典型的 JavaBean 风格通过 getter 引用流程变量的数据。
 
@@ -1154,7 +1154,7 @@ Flowable 发行版包含以下使用值和方法表达式的示例流程(参见 
 
 #### XML 表示
 
-排他网关的 XML 表示非常直接:一行用于定义网关,另外在传出序列流上定义条件表达式。有关此类表达式可用选项的详细信息,请参见[条件序列流](bpmn/ch07b-BPMN-Constructs.md#conditional-sequence-flow)章节。
+排他网关的 XML 表示非常直接:一行用于定义网关,另外在传出序列流上定义条件表达式。有关此类表达式可用选项的详细信息,请参见[条件序列流](bpmn/ch07b-BPMN-Constructs.md#条件序列流)章节。
 
 例如,以下模型:
 
@@ -1481,7 +1481,7 @@ Flowable 发行版包含以下使用值和方法表达式的示例流程(参见 
 
      List<Task> tasks = taskService.createTaskQuery().taskCandidateUser("kermit");
 
-这将检索所有 kermit 是**候选用户**的任务,换句话说,正式表达式包含 *user(kermit)*。这也将检索所有**分配给 kermit 所属组**的任务(例如,*group(management)*,如果 kermit 是该组的成员且使用了 Flowable 身份组件)。用户的组在运行时解析,这些可以通过 [IdentityService](bpmn/ch04-API.md#the-process-engine-api-and-services) 进行管理。
+这将检索所有 kermit 是**候选用户**的任务,换句话说,正式表达式包含 *user(kermit)*。这也将检索所有**分配给 kermit 所属组**的任务(例如,*group(management)*,如果 kermit 是该组的成员且使用了 Flowable 身份组件)。用户的组在运行时解析,这些可以通过 [IdentityService](bpmn/ch04-API.md#process-engine-api-和服务) 进行管理。
 
 如果没有指定给定的文本字符串是用户还是组,引擎默认为组。以下内容与声明 *group(accountancy)* 时相同。
 
@@ -1489,7 +1489,7 @@ Flowable 发行版包含以下使用值和方法表达式的示例流程(参见 
 
 #### 用户任务分配的 Flowable 扩展
 
-对于分配不复杂的用例来说,用户和组的分配方式显得过于繁琐。为了避免这些复杂性,可以在用户任务上使用[自定义扩展](bpmn/ch07b-BPMN-Constructs.md#custom-extensions)。
+对于分配不复杂的用例来说,用户和组的分配方式显得过于繁琐。为了避免这些复杂性,可以在用户任务上使用[自定义扩展](bpmn/ch07b-BPMN-Constructs.md#自定义扩展)。
 
 - **assignee 属性**: 这个自定义扩展允许直接将指定用户分配给任务。
 
@@ -1497,7 +1497,7 @@ Flowable 发行版包含以下使用值和方法表达式的示例流程(参见 
 
     <userTask id="theTask" name="my task" flowable:assignee="kermit" />
 
-这与使用[上文](bpmn/ch07b-BPMN-Constructs.md#user-assignment)定义的 **humanPerformer** 结构完全相同。
+这与使用[上文](bpmn/ch07b-BPMN-Constructs.md#用户分配)定义的 **humanPerformer** 结构完全相同。
 
 - **candidateUsers 属性**: 这个自定义扩展使指定用户成为任务的候选人。
 
@@ -1505,7 +1505,7 @@ Flowable 发行版包含以下使用值和方法表达式的示例流程(参见 
 
     <userTask id="theTask" name="my task" flowable:candidateUsers="kermit, gonzo" />
 
-这与使用[上文](bpmn/ch07b-BPMN-Constructs.md#user-assignment)定义的 **potentialOwner** 结构完全相同。注意,不需要使用 *user(kermit)* 声明,因为与 *potential owner* 结构不同,该属性只能用于用户。
+这与使用[上文](bpmn/ch07b-BPMN-Constructs.md#用户分配)定义的 **potentialOwner** 结构完全相同。注意,不需要使用 *user(kermit)* 声明,因为与 *potential owner* 结构不同,该属性只能用于用户。
 
 - **candidateGroups 属性**: 这个自定义扩展使指定组成为任务的候选组。
 
@@ -1513,15 +1513,15 @@ Flowable 发行版包含以下使用值和方法表达式的示例流程(参见 
 
     <userTask id="theTask" name="my task" flowable:candidateGroups="management, accountancy" />
 
-这与使用[上文](bpmn/ch07b-BPMN-Constructs.md#user-assignment)定义的 **potentialOwner** 结构完全相同。注意,不需要使用 *group(management)* 声明,因为与 *potential owner* 结构不同,该属性只能用于组。
+这与使用[上文](bpmn/ch07b-BPMN-Constructs.md#用户分配)定义的 **potentialOwner** 结构完全相同。注意,不需要使用 *group(management)* 声明,因为与 *potential owner* 结构不同,该属性只能用于组。
 
 - *candidateUsers* 和 *candidateGroups* 可以在同一个用户任务上同时定义。
 
-注意:尽管 Flowable 提供了一个通过 [IdentityService](bpmn/ch04-API.md#the-process-engine-api-and-services) 暴露的身份管理组件,但不会检查提供的用户是否被身份组件所知。这是为了让 Flowable 在嵌入到应用程序中时能够与现有的身份管理解决方案集成。
+注意:尽管 Flowable 提供了一个通过 [IdentityService](bpmn/ch04-API.md#process-engine-api-和服务) 暴露的身份管理组件,但不会检查提供的用户是否被身份组件所知。这是为了让 Flowable 在嵌入到应用程序中时能够与现有的身份管理解决方案集成。
 
 #### 自定义身份链接类型
 
-BPMN 标准支持单个指定用户(**humanPerformer**)或构成潜在池的一组用户(**potentialOwners**),如[用户分配](bpmn/ch07b-BPMN-Constructs.md#user-assignment)中所定义。此外,Flowable 为用户任务定义了[扩展属性元素](bpmn/ch07b-BPMN-Constructs.md#flowable-extensions-for-task-assignment),可以表示任务的**受理人**或**候选人**。
+BPMN 标准支持单个指定用户(**humanPerformer**)或构成潜在池的一组用户(**potentialOwners**),如[用户分配](bpmn/ch07b-BPMN-Constructs.md#用户分配)中所定义。此外,Flowable 为用户任务定义了[扩展属性元素](bpmn/ch07b-BPMN-Constructs.md#用户任务分配的-flowable-扩展),可以表示任务的**受理人**或**候选人**。
 
 Flowable 支持的身份链接类型有:
 
@@ -1590,7 +1590,7 @@ BPMN 标准和 Flowable 示例授权身份是**用户**和**组**。如前一节
 
 #### 通过任务监听器进行自定义分配
 
-如果前面的方法不够用,可以使用 create 事件的[任务监听器](bpmn/ch07b-BPMN-Constructs.md#task-listener)来委托自定义分配逻辑:
+如果前面的方法不够用,可以使用 create 事件的[任务监听器](bpmn/ch07b-BPMN-Constructs.md#任务监听器)来委托自定义分配逻辑:
 
     <userTask id="task1" name="My task" >
       <extensionElements>
@@ -1614,7 +1614,7 @@ BPMN 标准和 Flowable 示例授权身份是**用户**和**组**。如前一节
 
     }
 
-当使用 Spring 时,可以使用上述章节描述的自定义分配属性,并使用带有监听任务 *create* 事件的[表达式](bpmn/ch05-Spring.md#expressions)的[任务监听器](bpmn/ch07b-BPMN-Constructs.md#task-listener)来委托给 Spring bean。在下面的示例中,受理人将通过调用 ldapService Spring bean 的 findManagerOfEmployee 方法来设置。传递的 *emp* 参数是一个流程变量。
+当使用 Spring 时,可以使用上述章节描述的自定义分配属性,并使用带有监听任务 *create* 事件的[表达式](bpmn/ch05-Spring.md#表达式)的[任务监听器](bpmn/ch07b-BPMN-Constructs.md#任务监听器)来委托给 Spring bean。在下面的示例中,受理人将通过调用 ldapService Spring bean 的 findManagerOfEmployee 方法来设置。传递的 *emp* 参数是一个流程变量。
 
     <userTask id="task" name="My Task" flowable:assignee="${ldapService.findManagerForEmployee(emp)}"/>
 
@@ -1723,7 +1723,7 @@ BPMN 标准和 Flowable 示例授权身份是**用户**和**组**。如前一节
 
 #### 安全性
 
-当使用 *javascript* 作为脚本语言时,也可以使用"*安全脚本*"功能。详见[安全脚本部分](bpmn/ch17-Advanced.md#secure-scripting)。
+当使用 *javascript* 作为脚本语言时,也可以使用"*安全脚本*"功能。详见[安全脚本部分](bpmn/ch17-Advanced.md#安全脚本)。
 
 ### Java 服务任务
 
@@ -1755,9 +1755,9 @@ Java 服务任务用于调用外部 Java 类。
                  name="My Java Service Task"
                  flowable:class="org.flowable.MyJavaDelegate" />
 
-有关如何使用此类的更多详细信息,请参见[实现部分](bpmn/ch07b-BPMN-Constructs.md#implementation)。
+有关如何使用此类的更多详细信息,请参见[实现部分](bpmn/ch07b-BPMN-Constructs.md#实现)。
 
-也可以使用解析为对象的表达式。当使用 flowable:class 属性创建对象时,该对象必须遵循相同的规则(参见[进一步说明](bpmn/ch07b-BPMN-Constructs.md#implementation))。
+也可以使用解析为对象的表达式。当使用 flowable:class 属性创建对象时,该对象必须遵循相同的规则(参见[进一步说明](bpmn/ch07b-BPMN-Constructs.md#实现))。
 
     <serviceTask id="serviceTask" flowable:delegateExpression="${delegateExpressionBean}" />
 
@@ -1806,7 +1806,7 @@ Java 服务任务用于调用外部 Java 类。
 
     }
 
-注意:对于定义的每个服务任务,**其 Java 类将只创建一个实例**。所有流程实例共享同一个类实例来调用 *execute(DelegateExecution)*。这意味着该类不能使用任何成员变量,并且必须是线程安全的,因为它可能会被不同的线程同时执行。这也会影响[字段注入](bpmn/ch07b-BPMN-Constructs.md#field-injection)的处理方式。
+注意:对于定义的每个服务任务,**其 Java 类将只创建一个实例**。所有流程实例共享同一个类实例来调用 *execute(DelegateExecution)*。这意味着该类不能使用任何成员变量,并且必须是线程安全的,因为它可能会被不同的线程同时执行。这也会影响[字段注入](bpmn/ch07b-BPMN-Constructs.md#字段注入)的处理方式。
 
 在流程定义中引用的类(通过使用 flowable:class)**不会在部署期间实例化**。只有当流程执行首次到达使用该类的流程点时,才会创建该类的实例。如果找不到该类,将抛出 FlowableException。这样设计的原因是部署时的环境(特别是 *classpath*)通常与实际的运行时环境不同。例如,当使用 *ant* 或在 Flowable 应用程序中使用业务存档上传来部署流程时,类路径不会自动包含引用的类。
 
@@ -1938,7 +1938,7 @@ ToUpperCaseFieldInjected 类有一个类型为 org.flowable.engine.delegate.Expr
       </extensionElements>
     </serviceTask>
 
-要注入在运行时动态解析的值,可以使用表达式。这些表达式可以使用流程变量或 Spring 定义的 bean(如果使用了 Spring)。如[服务任务实现](bpmn/ch07b-BPMN-Constructs.md#implementation)中所述,当使用 *flowable:class* 属性时,Java 类的实例在服务任务中的所有流程实例之间共享。要在字段中动态注入值,你可以在 org.flowable.engine.delegate.Expression 中注入值和方法表达式,这些表达式可以使用在 execute 方法中传递的 DelegateExecution 来求值/调用。
+要注入在运行时动态解析的值,可以使用表达式。这些表达式可以使用流程变量或 Spring 定义的 bean(如果使用了 Spring)。如[服务任务实现](bpmn/ch07b-BPMN-Constructs.md#实现)中所述,当使用 *flowable:class* 属性时,Java 类的实例在服务任务中的所有流程实例之间共享。要在字段中动态注入值,你可以在 org.flowable.engine.delegate.Expression 中注入值和方法表达式,这些表达式可以使用在 execute 方法中传递的 DelegateExecution 来求值/调用。
 
 下面的示例类使用注入的表达式,并使用当前的 DelegateExecution 来解析它们。在传递 *gender* 变量时使用了 *genderBean* 方法调用。完整的代码和测试可以在 org.flowable.examples.bpmn.servicetask.JavaServiceTaskTest.testExpressionFieldInjection 中找到。
 
@@ -2211,7 +2211,7 @@ ToUpperCaseFieldInjected 类有一个类型为 org.flowable.engine.delegate.Expr
 
     }
 
-构造函数参数是一个错误代码,它将用于确定负责处理该错误的错误处理程序。有关如何捕获 BPMN 错误的信息,请参见[边界错误事件](bpmn/ch07b-BPMN-Constructs.md#error-boundary-event)。
+构造函数参数是一个错误代码,它将用于确定负责处理该错误的错误处理程序。有关如何捕获 BPMN 错误的信息,请参见[边界错误事件](bpmn/ch07b-BPMN-Constructs.md#错误边界事件)。
 
 此机制**仅应用于**将由流程定义中建模的边界错误事件或错误事件子流程处理的**业务故障**。技术错误应该由其他异常类型表示,通常不在流程内部处理。
 
@@ -2438,7 +2438,7 @@ Web 服务任务的可视化方式与 Java 服务任务相同。
 
 业务规则任务用于同步执行一个或多个规则。Flowable 使用 Drools Expert(Drools 规则引擎)来执行业务规则。目前,包含业务规则的 .drl 文件必须与定义了业务规则任务的流程定义一起部署。这意味着流程中使用的所有 .drl 文件都必须打包在流程 BAR 文件中,就像任务表单等一样。有关创建 Drools Expert 业务规则的更多信息,请参阅 [JBoss Drools](http://www.jboss.org/drools/documentation) 文档。
 
-如果你想插入自己的规则任务实现(例如,因为你想以不同方式使用 Drools 或者想使用完全不同的规则引擎),那么你可以在 BusinessRuleTask 上使用 class 或 expression 属性,它的行为将与 [服务任务](bpmn/ch07b-BPMN-Constructs.md#java-service-task) 完全相同。
+如果你想插入自己的规则任务实现(例如,因为你想以不同方式使用 Drools 或者想使用完全不同的规则引擎),那么你可以在 BusinessRuleTask 上使用 class 或 expression 属性,它的行为将与 [服务任务](bpmn/ch07b-BPMN-Constructs.md#java-服务任务) 完全相同。
 
 #### 图形表示法
 
@@ -2553,11 +2553,11 @@ Flowable 引擎通过具有 SMTP 功能的外部邮件服务器发送电子邮�
 
 #### 定义邮件任务
 
-邮件任务是作为一个专用的[服务任务](bpmn/ch07b-BPMN-Constructs.md#java-service-task)来实现的,通过将服务任务的 *type* 设置为 *'mail'* 来定义。
+邮件任务是作为一个专用的[服务任务](bpmn/ch07b-BPMN-Constructs.md#java-服务任务)来实现的,通过将服务任务的 *type* 设置为 *'mail'* 来定义。
 
     <serviceTask id="sendMail" flowable:type="mail">
 
-邮件任务通过[字段注入](bpmn/ch07b-BPMN-Constructs.md#field-injection)进行配置。这些属性的所有值都可以包含 EL 表达式,这些表达式在流程执行期间的运行时进行解析。可以设置以下属性:
+邮件任务通过[字段注入](bpmn/ch07b-BPMN-Constructs.md#字段注入)进行配置。这些属性的所有值都可以包含 EL 表达式,这些表达式在流程执行期间的运行时进行解析。可以设置以下属性:
 
 <table>
 <colgroup>
@@ -2717,7 +2717,7 @@ Flowable 引擎通过可配置的 Http 客户端发送 Http 请求。如果未�
 
 #### 定义 Http 任务
 
-Http 任务是作为一个专用的[服务任务](bpmn/ch07b-BPMN-Constructs.md#java-service-task)来实现的,通过将服务任务的 *type* 设置为 *'http'* 来定义。
+Http 任务是作为一个专用的[服务任务](bpmn/ch07b-BPMN-Constructs.md#java-服务任务)来实现的,通过将服务任务的 *type* 设置为 *'http'* 来定义。
 
     <serviceTask id="httpGet" flowable:type="http">
 
@@ -2744,7 +2744,7 @@ http 客户端通过 `FlowableHttpClient` 进行抽象。当使用 `flowable-htt
 
 #### Http 任务配置
 
-Http 任务通过[字段注入](bpmn/ch07b-BPMN-Constructs.md#field-injection)进行配置。这些属性的所有值都可以包含 EL 表达式,这些表达式在流程执行期间的运行时进行解析。可以设置以下属性:
+Http 任务通过[字段注入](bpmn/ch07b-BPMN-Constructs.md#字段注入)进行配置。这些属性的所有值都可以包含 EL 表达式,这些表达式在流程执行期间的运行时进行解析。可以设置以下属性:
 
 <table>
 <colgroup>
@@ -2947,7 +2947,7 @@ Content-Length: 777</p></td>
 默认情况下,当发生连接、IO 或任何未处理的异常时,Http 任务会抛出 FlowableException。
 默认情况下,任何重定向/客户端/服务器错误的 http 状态码都不会被处理。
 
-可以通过设置 'failStatusCodes' 和/或 'handleStatusCodes' 字段来配置 Http 任务以处理异常和 http 状态。请参考 [Http 任务配置](bpmn/ch07b-BPMN-Constructs.md#-http-task-configuration)。
+可以通过设置 'failStatusCodes' 和/或 'handleStatusCodes' 字段来配置 Http 任务以处理异常和 http 状态。请参考 [Http 任务配置](bpmn/ch07b-BPMN-Constructs.md#http-任务配置)。
 
 由 'handleStatusCodes' 抛出的 BpmnError 应该像普通的 BPMN 异常一样处理,即通过相应的边界错误事件来处理。
 以下是 http 任务异常处理和重试的一些示例。
@@ -3006,7 +3006,7 @@ Content-Length: 777</p></td>
 
 ##### 异常映射
 
-参考[异常映射](bpmn/ch07b-BPMN-Constructs.md#exception-mapping)
+参考[异常映射](bpmn/ch07b-BPMN-Constructs.md#异常映射)
 
 ### Camel 任务
 
@@ -3014,7 +3014,7 @@ Camel 任务允许你向 Camel 发送消息并从中接收消息,从而增强了
 
 #### 定义 Camel 任务
 
-Camel 任务是作为一个专用的[服务任务](bpmn/ch07b-BPMN-Constructs.md#java-service-task)来实现的,通过将服务任务的 *type* 设置为 *'camel'* 来定义。
+Camel 任务是作为一个专用的[服务任务](bpmn/ch07b-BPMN-Constructs.md#java-服务任务)来实现的,通过将服务任务的 *type* 设置为 *'camel'* 来定义。
 
     <serviceTask id="sendCamel" flowable:type="camel">
 
@@ -3314,11 +3314,11 @@ Shell 任务允许你运行 shell 脚本和命令。请注意,Shell 任务**不�
 
 #### 定义 Shell 任务
 
-Shell 任务是作为一个专用的[服务任务](bpmn/ch07b-BPMN-Constructs.md#java-service-task)来实现的,通过将服务任务的 *type* 设置为 *'shell'* 来定义。
+Shell 任务是作为一个专用的[服务任务](bpmn/ch07b-BPMN-Constructs.md#java-服务任务)来实现的,通过将服务任务的 *type* 设置为 *'shell'* 来定义。
 
     <serviceTask id="shellEcho" flowable:type="shell">
 
-Shell 任务通过[字段注入](bpmn/ch07b-BPMN-Constructs.md#field-injection)进行配置。这些属性的所有值都可以包含 EL 表达式,这些表达式在流程执行期间的运行时进行解析。可以设置以下属性:
+Shell 任务通过[字段注入](bpmn/ch07b-BPMN-Constructs.md#字段注入)进行配置。这些属性的所有值都可以包含 EL 表达式,这些表达式在流程执行期间的运行时进行解析。可以设置以下属性:
 
 <table>
 <colgroup>
@@ -3425,7 +3425,7 @@ Shell 任务通过[字段注入](bpmn/ch07b-BPMN-Constructs.md#field-injection)�
 
 #### 定义外部工作者任务
 
-外部工作者任务是作为一个专用的[服务任务](bpmn/ch07b-BPMN-Constructs.md#java-service-task)来实现的,通过将服务任务的 *type* 设置为 *'external-worker'* 来定义。
+外部工作者任务是作为一个专用的[服务任务](bpmn/ch07b-BPMN-Constructs.md#java-服务任务)来实现的,通过将服务任务的 *type* 设置为 *'external-worker'* 来定义。
 
 ```xml
 <serviceTask id="externalWorkerOrder" flowable:type="external-worker">
@@ -3600,7 +3600,7 @@ managementService.createExternalWorkerJobFailureBuilder(acquiredJob.getId(), "or
 
 与其他表达式一样,执行变量可以被解析和使用。由于执行实现对象有一个暴露事件名称的属性,因此可以使用 execution.eventName 将事件名称传递给你的方法。
 
-执行监听器也支持使用委托表达式,[类似于服务任务](bpmn/ch07b-BPMN-Constructs.md#xml-representation)。
+执行监听器也支持使用委托表达式,[类似于服务任务](bpmn/ch07b-BPMN-Constructs.md#java-服务任务)。
 
     <flowable:executionListener event="start" delegateExpression="${myExecutionListenerBean}" />
 
@@ -3634,7 +3634,7 @@ managementService.createExternalWorkerJobFailureBuilder(acquiredJob.getId(), "or
 
 #### 执行监听器的字段注入
 
-当使用配置了 class 属性的执行监听器时,可以应用字段注入。这与[服务任务字段注入](bpmn/ch07b-BPMN-Constructs.md#field-injection)使用的机制完全相同,其中包含了字段注入提供的可能性的概述。
+当使用配置了 class 属性的执行监听器时,可以应用字段注入。这与[服务任务字段注入](bpmn/ch07b-BPMN-Constructs.md#字段注入)使用的机制完全相同,其中包含了字段注入提供的可能性的概述。
 
 下面的片段展示了一个带有字段注入的执行监听器的简单流程示例。
 
@@ -3690,11 +3690,11 @@ ExampleFieldInjectedExecutionListener 类将两个注入的字段(一个固定�
       assertEquals("Yes, I am listening!", varSetByListener);
     }
 
-注意,与线程安全相关的规则同样适用于服务任务。更多信息请参阅[相关章节](bpmn/ch07b-BPMN-Constructs.md#field-injection-and-thread-safety)。
+注意,与线程安全相关的规则同样适用于服务任务。更多信息请参阅[相关章节](bpmn/ch07b-BPMN-Constructs.md#字段注入和线程安全)。
 
 #### 在执行监听器中抛出 BPMN 错误
-可以从执行监听器代码中抛出 BPMN 错误,这些错误可以被模型中匹配的[错误边界事件](bpmn/ch07b-BPMN-Constructs.md#error-boundary-event)或[错误开始事件](bpmn/ch07b-BPMN-Constructs.md#error-start-event)捕获。
-这可以通过使用 Flowable 的 `org.flowable.engine.delegate.BpmnError` 类来实现。有关示例和更多描述,请参见[抛出 BPMN 错误](bpmn/ch07b-BPMN-Constructs.md#throwing-bpmn-errors)章节。
+可以从执行监听器代码中抛出 BPMN 错误,这些错误可以被模型中匹配的[错误边界事件](bpmn/ch07b-BPMN-Constructs.md#错误边界事件)或[错误开始事件](bpmn/ch07b-BPMN-Constructs.md#错误开始事件)捕获。
+这可以通过使用 Flowable 的 `org.flowable.engine.delegate.BpmnError` 类来实现。有关示例和更多描述,请参见[抛出 BPMN 错误](bpmn/ch07b-BPMN-Constructs.md#抛出-bpmn-错误)章节。
 
 需要注意的是,在执行监听器中抛出的 BPMN 错误只能被父作用域的错误边界事件捕获,而不能被活动本身的边界事件捕获。
 
@@ -3712,7 +3712,7 @@ ExampleFieldInjectedExecutionListener 类将两个注入的字段(一个固定�
 
 *任务监听器*用于在发生某个任务相关事件时执行自定义的 Java 逻辑或表达式。
 
-任务监听器只能在流程定义中作为[用户任务](bpmn/ch07b-BPMN-Constructs.md#user-task)的子元素添加。注意,由于任务监听器是 Flowable 特有的构件,因此它必须作为 *BPMN 2.0 extensionElements* 的子元素并使用 *flowable* 命名空间。
+任务监听器只能在流程定义中作为[用户任务](bpmn/ch07b-BPMN-Constructs.md#用户任务)的子元素添加。注意,由于任务监听器是 Flowable 特有的构件,因此它必须作为 *BPMN 2.0 extensionElements* 的子元素并使用 *flowable* 命名空间。
 
     <userTask id="myTask" name="My Task" >
       <extensionElements>
@@ -3743,7 +3743,7 @@ ExampleFieldInjectedExecutionListener 类将两个注入的字段(一个固定�
       }
     }
 
-也可以使用[字段注入](bpmn/ch07b-BPMN-Constructs.md#field-injection)来将流程变量或执行传递给委托类。注意,委托类的实例是在流程部署时创建的(与 Flowable 中的任何类委托一样),这意味着该实例在所有流程实例执行之间共享。
+也可以使用[字段注入](bpmn/ch07b-BPMN-Constructs.md#字段注入)来将流程变量或执行传递给委托类。注意,委托类的实例是在流程部署时创建的(与 Flowable 中的任何类委托一样),这意味着该实例在所有流程实例执行之间共享。
 
 -   **expression**: (不能与 *class* 属性一起使用): 指定在事件发生时将执行的表达式。可以将 DelegateTask 对象和事件名称(使用 task.eventName)作为参数传递给被调用的对象。
 
@@ -3751,7 +3751,7 @@ ExampleFieldInjectedExecutionListener 类将两个注入的字段(一个固定�
 
     <flowable:taskListener event="create" expression="${myObject.callMethod(task, task.eventName)}" />
 
--   **delegateExpression** 允许你指定一个表达式,该表达式解析为实现了 TaskListener 接口的对象,[类似于服务任务](bpmn/ch07b-BPMN-Constructs.md#xml-representation)。
+-   **delegateExpression** 允许你指定一个表达式,该表达式解析为实现了 TaskListener 接口的对象,[类似于服务任务](bpmn/ch07b-BPMN-Constructs.md#java-服务任务)。
 
 <!-- -->
 
@@ -3790,7 +3790,7 @@ ExampleFieldInjectedExecutionListener 类将两个注入的字段(一个固定�
 
 #### 在任务监听器中抛出 BPMN 错误
 
-跳转到[在执行监听器中抛出 BPMN 错误](bpmn/ch07b-BPMN-Constructs.md#throwing-bpmn-error-in-execution-listeners)章节,因为任务监听器适用相同的规则。
+跳转到[在执行监听器中抛出 BPMN 错误](bpmn/ch07b-BPMN-Constructs.md#在执行监听器中抛出-bpmn-错误)章节,因为任务监听器适用相同的规则。
 
 ### 多实例(循环)
 
@@ -3800,27 +3800,27 @@ ExampleFieldInjectedExecutionListener 类将两个注入的字段(一个固定�
 
 *多实例*是一个具有额外属性(称为*"多实例特性"*)的常规活动,这些属性会导致该活动在运行时被多次执行。以下活动可以成为*多实例活动*:
 
--   [用户任务](bpmn/ch07b-BPMN-Constructs.md#user-task)
+-   [用户任务](bpmn/ch07b-BPMN-Constructs.md#用户任务)
 
--   [脚本任务](bpmn/ch07b-BPMN-Constructs.md#script-Task)
+-   [脚本任务](bpmn/ch07b-BPMN-Constructs.md#脚本任务)
 
--   [Java 服务任务](bpmn/ch07b-BPMN-Constructs.md#java-service-task)
+-   [Java 服务任务](bpmn/ch07b-BPMN-Constructs.md#java-服务任务)
 
--   [Web 服务任务](bpmn/ch07b-BPMN-Constructs.md#web-service-task)
+-   [Web 服务任务](bpmn/ch07b-BPMN-Constructs.md#web-服务任务)
 
--   [业务规则任务](bpmn/ch07b-BPMN-Constructs.md#business-rule-task)
+-   [业务规则任务](bpmn/ch07b-BPMN-Constructs.md#业务规则任务)
 
--   [邮件任务](bpmn/ch07b-BPMN-Constructs.md#email-task)
+-   [邮件任务](bpmn/ch07b-BPMN-Constructs.md#email-任务)
 
--   [手工任务](bpmn/ch07b-BPMN-Constructs.md#manual-task)
+-   [手工任务](bpmn/ch07b-BPMN-Constructs.md#手动任务)
 
--   [接收任务](bpmn/ch07b-BPMN-Constructs.md#java-receive-task)
+-   [接收任务](bpmn/ch07b-BPMN-Constructs.md#java-接收任务)
 
--   [(嵌入式)子流程](bpmn/ch07b-BPMN-Constructs.md#aocess)
+-   [(嵌入式)子流程](bpmn/ch07b-BPMN-Constructs.md#子流程)
 
--   [调用活动](bpmn/ch07b-BPMN-Constructs.md#call-activity-(sub-process))
+-   [调用活动](bpmn/ch07b-BPMN-Constructs.md#调用活动子流程)
 
-[网关](bpmn/ch07b-BPMN-Constructs.md#gateways)或[事件](bpmn/ch07b-BPMN-Constructs.md#events)**不能**成为多实例。
+[网关](bpmn/ch07b-BPMN-Constructs.md#网关)或[事件](bpmn/ch07b-BPMN-Constructs.md#事件)**不能**成为多实例。
 
 根据 BPMN 2.0 规范的要求,为每个实例创建的执行的父执行将具有以下变量:
 
@@ -3914,7 +3914,7 @@ loopDataInputRef 和 inputDataItem 的缺点是这些名称很难记住,而且�
 
 #### 边界事件和多实例
 
-由于多实例是一个常规活动,因此可以在其边界上定义[边界事件](bpmn/ch07b-BPMN-Constructs.md#boundary-events)。在中断边界事件的情况下,当事件被捕获时,所有仍处于活动状态的**实例**都将被销毁。例如,以下多实例子流程:
+由于多实例是一个常规活动,因此可以在其边界上定义[边界事件](bpmn/ch07b-BPMN-Constructs.md#边界事件)。在中断边界事件的情况下,当事件被捕获时,所有仍处于活动状态的**实例**都将被销毁。例如,以下多实例子流程:
 
 ![bpmn.multi.instance.boundary.event](assets/bpmn/bpmn.multi.instance.boundary.event.png)
 
@@ -4004,7 +4004,7 @@ loopDataInputRef 和 inputDataItem 的缺点是这些名称很难记住,而且�
 
 -   子流程允许**层次化建模**。许多建模工具允许子流程被*折叠*,隐藏子流程的所有细节,从而提供业务流程的高层端到端概览。
 
--   子流程为事件创建新的**作用域**。在子流程执行期间抛出的事件可以被子流程边界上的[边界事件](bpmn/ch07b-BPMN-Constructs.md#boundary-events)捕获,为该事件创建一个仅限于子流程的作用域。
+-   子流程为事件创建新的**作用域**。在子流程执行期间抛出的事件可以被子流程边界上的[边界事件](bpmn/ch07b-BPMN-Constructs.md#边界事件)捕获,为该事件创建一个仅限于子流程的作用域。
 
 使用子流程会带来一些约束:
 
@@ -4056,7 +4056,7 @@ loopDataInputRef 和 inputDataItem 的缺点是这些名称很难记住,而且�
 
 #### 图形表示法
 
-事件子流程可以被可视化为带有虚线轮廓的[嵌入式子流程](bpmn/ch07b-BPMN-Constructs.md#graphical-notation)。
+事件子流程可以被可视化为带有虚线轮廓的[嵌入式子流程](bpmn/ch07b-BPMN-Constructs.md#子流程)。
 
 ![bpmn.subprocess.eventSubprocess](assets/bpmn/bpmn.subprocess.eventSubprocess.png)
 
@@ -4118,7 +4118,7 @@ loopDataInputRef 和 inputDataItem 的缺点是这些名称很难记住,而且�
 
 ![bpmn.transaction.subprocess.example.1](assets/bpmn/bpmn.transaction.subprocess.example.1.png)
 
-**与 ACID 事务的关系:** 重要的是不要将 BPMN 事务子流程与技术性的(ACID)事务混淆。BPMN 事务子流程不是用来限定技术事务范围的方式。要了解 Flowable 中的事务管理,请阅读[并发和事务](bpmn/ch07b-BPMN-Constructs.md#transactions-and-concurrency)章节。BPMN 事务与技术事务有以下几点不同:
+**与 ACID 事务的关系:** 重要的是不要将 BPMN 事务子流程与技术性的(ACID)事务混淆。BPMN 事务子流程不是用来限定技术事务范围的方式。要了解 Flowable 中的事务管理,请阅读[并发和事务](bpmn/ch07b-BPMN-Constructs.md#事务和并发)章节。BPMN 事务与技术事务有以下几点不同:
 
 -   虽然 ACID 事务通常是短期的,但 BPMN 事务可能需要数小时、数天甚至数月才能完成。考虑这样一种情况:事务中的某个活动是用户任务,通常人的响应时间比应用程序要长。或者在另一种情况下,BPMN 事务可能需要等待某个业务事件的发生,比如特定订单已经完成。这类操作通常比更新数据库记录或使用事务队列存储消息要花费更长的时间。
 
@@ -4146,7 +4146,7 @@ loopDataInputRef 和 inputDataItem 的缺点是这些名称很难记住,而且�
 
 #### 图形表示法
 
-事务子流程可视化为带有双轮廓的[嵌入式子流程](bpmn/ch07b-BPMN-Constructs.md#graphical-notation)。
+事务子流程可视化为带有双轮廓的[嵌入式子流程](bpmn/ch07b-BPMN-Constructs.md#子流程)。
 
 ![bpmn.transaction.subprocess](assets/bpmn/bpmn.transaction.subprocess.png)
 
@@ -4168,15 +4168,15 @@ loopDataInputRef 和 inputDataItem 的缺点是这些名称很难记住,而且�
 
 #### 描述
 
-BPMN 2.0 区分了常规的*[子流程](bpmn/ch07b-BPMN-Constructs.md#aocess)*（通常也称为*嵌入式子流程*）和看起来非常相似的调用活动。从概念上讲,当流程执行到达该活动时,两者都会调用子流程。
+BPMN 2.0 区分了常规的*[子流程](bpmn/ch07b-BPMN-Constructs.md#子流程)*（通常也称为*嵌入式子流程*）和看起来非常相似的调用活动。从概念上讲,当流程执行到达该活动时,两者都会调用子流程。
 
-不同之处在于调用活动引用的是外部于流程定义的流程,而*[子流程](bpmn/ch07b-BPMN-Constructs.md#aocess)*则嵌入在原始流程定义中。调用活动的主要用例是拥有一个可重用的流程定义,该定义可以从多个其他流程定义中调用。
+不同之处在于调用活动引用的是外部于流程定义的流程,而*[子流程](bpmn/ch07b-BPMN-Constructs.md#子流程)*则嵌入在原始流程定义中。调用活动的主要用例是拥有一个可重用的流程定义,该定义可以从多个其他流程定义中调用。
 
 当流程执行到达*调用活动*时,会创建一个新的执行,它是到达调用活动的执行的子执行。然后使用这个子执行来执行子流程,可能会像在常规流程中一样创建并行的子执行。超级执行会等待子流程完全结束,然后继续执行原始流程。
 
 #### 图形表示法
 
-调用活动的可视化方式与[子流程](bpmn/ch07b-BPMN-Constructs.md#graphical-notation)相同,但带有粗边框(折叠和展开)。根据建模工具的不同,调用活动也可以展开,但默认的可视化是折叠的子流程表示。
+调用活动的可视化方式与[子流程](bpmn/ch07b-BPMN-Constructs.md#子流程)相同,但带有粗边框(折叠和展开)。根据建模工具的不同,调用活动也可以展开,但默认的可视化是折叠的子流程表示。
 
 ![bpmn.collapsed.call.activity](assets/bpmn/bpmn.collapsed.call.activity.png)
 

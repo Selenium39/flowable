@@ -7,7 +7,7 @@ keywords: Flowable,事件注册表,API文档,EventRegistryEngine,事件管理,�
 
 ## 事件注册表引擎 API 和服务
 
-事件注册表引擎 API 是与 Flowable 事件注册表交互最常用的方式。核心起点是 EventRegistryEngine，它可以通过[配置章节](eventregistry/ch02-Configuration.md#creating-an-event-registry-engine)中描述的几种方式创建。通过 EventRegistryEngine，你可以获取各种其他服务。
+事件注册表引擎 API 是与 Flowable 事件注册表交互最常用的方式。核心起点是 EventRegistryEngine，它可以通过[配置章节](eventregistry/ch02-Configuration.md#创建事件注册引擎)中描述的几种方式创建。通过 EventRegistryEngine，你可以获取各种其他服务。
 EventRegistryEngine 和服务对象都是线程安全的。因此你可以在整个服务器中保持对其中一个的引用。
 
     EventRegistryEngine eventRegistryEngine = EventRegistryEngines.getDefaultEventRegistryEngine();
@@ -166,6 +166,6 @@ contextInitialized 方法将委托给 EventRegistryEngines.init()。这将在类
     EventRegistryEngines.getEventRegistryEngine("myName");
 
 当然，也可以使用创建事件注册表引擎的任何变体，
-如[配置章节](eventregistry/ch02-Configuration.md#creating-an-event-registry-engine)中所述。
+如[配置章节](eventregistry/ch02-Configuration.md#创建事件注册引擎)中所述。
 
 上下文监听器的 contextDestroyed 方法委托给 EventRegistryEngines.destroy()。这将正确关闭所有已初始化的事件注册表引擎。
