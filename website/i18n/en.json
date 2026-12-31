@@ -126,6 +126,24 @@
       "eventregistry/ch07-REST": {
         "title": "REST API"
       },
+      "form/ch02-Configuration": {
+        "title": "配置"
+      },
+      "form/ch03-API": {
+        "title": "Flowable 表单 API"
+      },
+      "form/ch04-Spring": {
+        "title": "Spring 集成"
+      },
+      "form/ch05-Deployment": {
+        "title": "部署"
+      },
+      "form/ch06-Form-Introduction": {
+        "title": "表单介绍"
+      },
+      "form/ch07-REST": {
+        "title": "REST API"
+      },
       "header-rest": {
         "title": "Flowable REST 通用原则"
       },

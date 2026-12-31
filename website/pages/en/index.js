@@ -92,12 +92,13 @@ class Index extends React.Component {
        background="light"
        className="productShowcaseSection">
        <h2>指南</h2>
-       <MarkdownBlock>用户指南包含了不同Flowable引擎功能的详细说明。BPMN用于流程管理,CMMN用于案例管理,DMN用于决策规则。</MarkdownBlock>
+       <MarkdownBlock>用户指南包含了不同Flowable引擎功能的详细说明。BPMN用于流程管理,CMMN用于案例管理,DMN用于决策规则,Form用于流程表单。</MarkdownBlock>
        <PromoSection>
          <Button href={docUrl('bpmn/ch02-GettingStarted')}>BPMN</Button>
          <Button href={docUrl('cmmn/ch02-Configuration')}>CMMN</Button>
          <Button href={docUrl('eventregistry/ch02-Configuration')}>事件注册</Button>
          <Button href={docUrl('dmn/ch02-Configuration')}>DMN</Button>
+         <Button href={docUrl('form/ch02-Configuration')}>表单</Button>
        </PromoSection>
      </Container>
    );
@@ -113,6 +114,7 @@ class Index extends React.Component {
          <Button href={docUrl('cmmn/ch08-REST')}>CMMN</Button>
          <Button href={docUrl('dmn/ch07-REST')}>DMN</Button>
          <Button href={docUrl('eventregistry/ch07-REST')}>事件注册</Button>
+         <Button href={docUrl('form/ch07-REST')}>表单</Button>
        </PromoSection>
      </Container>
    );

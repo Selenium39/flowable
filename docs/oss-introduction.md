@@ -30,6 +30,8 @@ Flowable 运行需要 JDK 17 或更高版本。前往 [Oracle Java SE 下载页�
 Flowable 提供免费使用的 Flowable Cloud Design 应用程序，您可以使用它来建模 CMMN、BPMN、DMN 和其他类型的模型。
 您可以通过 Flowable 账户注册页面开始使用 [Flowable 账户注册页面](https://www.flowable.com/account/open-source)。
 
+开始表单和任务表单由独立的表单引擎驱动，定义与用法详见[表单用户指南](form/ch02-Configuration.md)。
+
 ## 问题报告
 
 我们希望开发者在报告或询问任何问题之前，已经阅读过[提问的智慧](http://www.catb.org/~esr/faqs/smart-questions.html)。
